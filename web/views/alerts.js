@@ -149,8 +149,9 @@ function render() {
   const none = items.length === 0;
   $('alerts-empty').hidden = !none;
   const filtered = filters.status !== 'new' || filters.severity !== 'all' || filters.q;
-  $('alerts-empty-text').textContent = t(counts && counts.total > 0 && filtered ? 'alerts_empty_filtered' : 'alerts_empty');
-  $('alerts-go').hidden = Boolean(counts && counts.total > 0);
+  const some = Boolean(counts && counts.total > 0);
+  $('alerts-empty-text').textContent = t(!some ? 'alerts_empty' : filtered ? 'alerts_empty_filtered' : 'alerts_none_new');
+  $('alerts-go').hidden = some;
 }
 
 function dnsSection(alert, refresh) {
