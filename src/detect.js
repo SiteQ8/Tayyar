@@ -240,6 +240,11 @@ export function detectDomain(domain, compiled) {
   const plain = folded.text;
   const direct = unicode.toLowerCase();
   const parts = splitDomain(plain);
+  // A brand's word is looked for in the name and its subdomains. In the ending it names nobody: shop.test is not about .test.
+  const ending = parts.suffix ? parts.suffix.split('.').length : 0;
+  const before = (text) => (ending ? text.split('.').slice(0, -ending).join('.') : text);
+  const head = before(plain);
+  const headAsWritten = before(direct);
   const pieces = [...parts.sub, parts.name].flatMap((l) => [l, ...l.split('-')]).filter((p) => [...p].length >= 3);
   const lures = LURES.map((l) => ({ ...l, at: l.find(plain) })).filter((l) => l.at >= 0);
   const lureEvidence = lures.length ? { reason: 'lure-word', words: lures.map((l) => l.w), at: lures.map((l) => spanOf(folded, l.at, l.length)) } : null;
@@ -267,10 +272,10 @@ export function detectDomain(domain, compiled) {
     if (b.names.has(parts.name)) bump('tld-swap', 75, { name: parts.name, ending: parts.suffix, real: b.endings.get(parts.name) });
     for (const { k, find } of b.keywords) {
       const length = [...k].length;
-      const at = find(plain);
+      const at = find(head);
       if (at >= 0) {
         const span = spanOf(folded, at, length);
-        if (find(direct) < 0) {
+        if (find(headAsWritten) < 0) {
           bump('homoglyph', 85, { word: k, at: span, chars: oddChars(unicode, span) });
         } else {
           let s = 55;
@@ -286,7 +291,7 @@ export function detectDomain(domain, compiled) {
       variants ??= unswapMap(folded.chars, folded.from);
       let swapped = null;
       for (const v of variants) {
-        const i = find(v.text);
+        const i = find(before(v.text));
         if (i >= 0) {
           swapped = { v, span: [v.start[i], v.stop[i + length - 1]] };
           break;

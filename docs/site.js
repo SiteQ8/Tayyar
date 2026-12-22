@@ -321,6 +321,10 @@
     var plain = folded.text;
     var direct = unicode.toLowerCase();
     var parts = splitDomain(plain);
+    var ending = parts.suffix ? parts.suffix.split('.').length : 0;
+    var before = function (text) { return ending ? text.split('.').slice(0, -ending).join('.') : text; };
+    var head = before(plain);
+    var headAsWritten = before(direct);
     var pieces = parts.sub.concat([parts.name]).reduce(function (all, l) { return all.concat([l], l.split('-')); }, []).filter(function (p) { return Array.from(p).length >= 3; });
     var lures = LURES.map(function (l) { return { w: l.w, length: l.length, at: l.find(plain) }; }).filter(function (l) { return l.at >= 0; });
     var lureEvidence = lures.length ? { reason: 'lure-word', words: lures.map(function (l) { return l.w; }), at: lures.map(function (l) { return spanOf(folded, l.at, l.length); }) } : null;
@@ -350,10 +354,10 @@
         var k = kw.k;
         var find = kw.find;
         var length = Array.from(k).length;
-        var at = find(plain);
+        var at = find(head);
         if (at >= 0) {
           var span = spanOf(folded, at, length);
-          if (find(direct) < 0) {
+          if (find(headAsWritten) < 0) {
             bump('homoglyph', 85, { word: k, at: span, chars: oddChars(unicode, span) });
           } else {
             var s = 55;
@@ -370,7 +374,7 @@
         var swapped = null;
         for (var vi = 0; vi < variants.length; vi++) {
           var v = variants[vi];
-          var i = find(v.text);
+          var i = find(before(v.text));
           if (i >= 0) {
             swapped = { v: v, span: [v.start[i], v.stop[i + length - 1]] };
             break;

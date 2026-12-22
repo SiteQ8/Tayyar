@@ -187,7 +187,7 @@ test('the site is complete in both languages and loads nothing from elsewhere', 
     .map((m) => ({ reason: m[1], name: m[2].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&') }));
   assert.ok(names.length >= 4 && rows.length === 10, 'the sample names and the ten reasons are on the page');
   const extra = ['Example.COM.verify-account.test', 'https://example.com.verify-account.test/login?next=1', '*.examp1e.test', 'exarnple.test',
-    'xn--mgbh0fb.test', 'م\u0650ثال.test', 'example.com', 'login.example.net', 'ｅｘａｍｐｌｅ.test', 'exmaple-support.test', 'example-com-login.test', 'nothing.test', 'a b'];
+    'xn--mgbh0fb.test', 'م\u0650ثال.test', 'example.com', 'login.example.net', 'ｅｘａｍｐｌｅ.test', 'exmaple-support.test', 'example-com-login.test', 'nothing.test', 'karaz.example', 'еxample.example', 'a b'];
   for (const name of [...names, ...rows.map((r) => r.name).filter((n) => !n.startsWith('\\')), ...extra]) {
     const host = hostFrom(name);
     const want = host ? JSON.stringify(detectDomain(host, watchlist)) : '[]';

@@ -175,7 +175,7 @@ A brand has its real domains, whose names and subdomains never raise alerts, and
 | `tld-swap` | 75 | the brand's name under a different ending |
 | `swap` | 75 | digits or letter pairs stand in for letters, such as `0` for `o` or `rn` for `m` |
 | `typo` | 55 to 70 | one or two letters away from the brand; a four-letter brand also needs a lure word |
-| `keyword` | 55 | a brand word in the name; words under five letters must start a word |
+| `keyword` | 55 | a brand word in the name, though not in its ending; words under five letters must start a word |
 | `subdomain` | plus 10 | the brand word sits in a subdomain of an unrelated name |
 | `lure-word` | plus 15 | the name also carries a word such as login, verify, pay, parcel or fines, or an Arabic one such as دفع |
 | `idn` | plus 5 | the name is internationalised |

@@ -6,6 +6,7 @@
 - A character that adds no letter, such as the tatweel, is explained as dropped before comparing. The interface used to say that it reads as nothing.
 - The site is shorter and opens with a notice on the first visit. It has a tour and an About page in both languages.
 - The pictures are taken again from a run against practice logs, with made up names only.
+- A brand's word that stands only in the ending of a name no longer raises an alert. A brand called Shop used to be told about every name under `.shop`.
 
 ## 0.4.0 (6 November 2026)
 

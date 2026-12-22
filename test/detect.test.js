@@ -67,8 +67,15 @@ test('the brand itself, and ordinary names, raise nothing', () => {
     'nhar.test', // a four letter brand's misspelling needs a lure word
     'bahr-account.test', // and the same first letter
     'ahr-pay.test', // and a piece no shorter than the brand minus one letter
+    'karaz.example', 'mail.karaz.example', // a brand's word in the ending says nothing about the name
   ];
   for (const d of quiet) assert.deepEqual(detectDomain(d, WATCH).filter((x) => x.watch.kind === 'brand'), [], d);
+});
+
+test('a word in the ending does not hide what the name before it does', () => {
+  assert.deepEqual(finding(domainToASCII('еxample.example'), 'ex'), [90, ['homoglyph', 'idn', 'tld-swap']], 'a Cyrillic e, though the ending has the word as it is written');
+  assert.deepEqual(finding('examp1e.example', 'ex'), [75, ['swap']]);
+  assert.deepEqual(finding('example.example', 'ex'), [75, ['keyword', 'tld-swap']]);
 });
 
 test('patterns match whatever the brands allow', () => {
