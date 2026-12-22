@@ -7,7 +7,7 @@
 </p>
 <!-- /logo -->
 
-# Tayyar (تيار)
+# Tayyar | تيار
 
 **[tayyar.3li.info](https://tayyar.3li.info)**
 
@@ -126,9 +126,16 @@ In a live run on 25 September 2026, Tayyar read 49 logs and published about 1,20
 Node 22 or later, no dependencies:
 
 ```sh
-npx github:SiteQ8/Tayyar serve --data ./tayyar-data           # interface at http://127.0.0.1:4000/
-TAYYAR_TOKEN='a long random secret' npx github:SiteQ8/Tayyar serve --host 0.0.0.0 --data /var/lib/tayyar
-npx github:SiteQ8/Tayyar check --watchlist watchlist.json examp1e-pay.test https://example.com.verify-account.test/login
+# the interface, at http://127.0.0.1:4000/
+npx github:SiteQ8/Tayyar serve --data ./tayyar-data
+
+# for a team, behind an access token
+TAYYAR_TOKEN='a long random secret' npx github:SiteQ8/Tayyar serve \
+  --host 0.0.0.0 --data /var/lib/tayyar
+
+# without the interface
+npx github:SiteQ8/Tayyar check --watchlist watchlist.json \
+  examp1e-pay.test https://example.com.verify-account.test/login
 npx github:SiteQ8/Tayyar watch --watchlist watchlist.json --format json > alerts.jsonl
 npx github:SiteQ8/Tayyar watch --keyword shop,bank --match '\.kw$'
 npx github:SiteQ8/Tayyar logs --probe
@@ -167,7 +174,7 @@ A brand has its real domains, whose names and subdomains never raise alerts, and
 | `homoglyph` | 85 | the name matches only once look-alike letters are folded |
 | `tld-swap` | 75 | the brand's name under a different ending |
 | `swap` | 75 | digits or letter pairs stand in for letters, such as `0` for `o` or `rn` for `m` |
-| `typo` | 55 to 70 | one or two letters away from the brand; a four letter brand also needs a lure word |
+| `typo` | 55 to 70 | one or two letters away from the brand; a four-letter brand also needs a lure word |
 | `keyword` | 55 | a brand word in the name; words under five letters must start a word |
 | `subdomain` | plus 10 | the brand word sits in a subdomain of an unrelated name |
 | `lure-word` | plus 15 | the name also carries a word such as login, verify, pay, parcel or fines, or an Arabic one such as دفع |
@@ -223,7 +230,8 @@ A heartbeat arrives every 30 seconds. Clients do not need to send pings: the ser
 const ws = new WebSocket('ws://127.0.0.1:4000/');
 ws.onmessage = (event) => {
   const message = JSON.parse(event.data);
-  if (message.message_type === 'certificate_update') console.log(message.data.leaf_cert.all_domains);
+  if (message.message_type !== 'certificate_update') return;
+  console.log(message.data.leaf_cert.all_domains);
 };
 ```
 
@@ -256,7 +264,8 @@ Every change needs the `x-tayyar-request: 1` header and, from a browser, the sam
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 function signed(rawBody, header, secret) {
-  const want = Buffer.from(`sha256=${createHmac('sha256', secret).update(rawBody).digest('hex')}`);
+  const digest = createHmac('sha256', secret).update(rawBody).digest('hex');
+  const want = Buffer.from(`sha256=${digest}`);
   const got = Buffer.from(header ?? '');
   return got.length === want.length && timingSafeEqual(got, want);
 }
@@ -323,6 +332,6 @@ The [About page](https://tayyar.3li.info/about/en/) shows where each of these la
 </div>
 <!-- /about -->
 
-## License
+## Licence
 
 MIT. The Readex Pro typeface in `web/fonts` and `docs/fonts` is licensed under the SIL Open Font License 1.1, in `OFL.txt` beside it. `readex-pro-figures.woff2` is a modified version of it that sets the digits on one width, under the same licence. The site's Geologica typeface in `docs/fonts` is licensed under the SIL Open Font License 1.1 too, in `geologica-OFL.txt` beside it.
