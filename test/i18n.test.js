@@ -67,13 +67,13 @@ test('counted phrases have every plural form', () => {
 });
 
 test('Arabic nouns agree with their numbers', () => {
-  assert.equal(plural('ar', 'pre', 1), 'شهادة مسبقة واحدة');
-  assert.equal(plural('ar', 'pre', 2), 'شهادتان مسبقتان');
-  assert.equal(plural('ar', 'pre', 3), '3 شهادات مسبقة');
-  assert.equal(plural('ar', 'pre', 11), '11 شهادةً مسبقة');
-  assert.equal(plural('ar', 'pre', 100), '100 شهادة مسبقة');
-  assert.equal(plural('ar', 'pre', 103), '103 شهادات مسبقة');
-  assert.equal(plural('ar', 'logs', 49), 'يقرأ 49 سجلاً');
+  assert.equal(plural('ar', 'pre', 1), 'شهادة تمهيدية واحدة');
+  assert.equal(plural('ar', 'pre', 2), 'شهادتان تمهيديتان');
+  assert.equal(plural('ar', 'pre', 3), '3 شهادات تمهيدية');
+  assert.equal(plural('ar', 'pre', 11), '11 شهادة تمهيدية');
+  assert.equal(plural('ar', 'pre', 100), '100 شهادة تمهيدية');
+  assert.equal(plural('ar', 'pre', 103), '103 شهادات تمهيدية');
+  assert.equal(plural('ar', 'logs', 49), 'يقرأ 49 سجلا');
   assert.equal(plural('ar', 'logs', 2), 'يقرأ سجلين');
   assert.equal(plural('en', 'logs', 1), 'Reading 1 log');
   assert.equal(plural('en', 'pre', 2400), '2,400 precertificates');

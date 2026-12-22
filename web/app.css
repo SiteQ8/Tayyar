@@ -214,6 +214,7 @@ html {
   caret-color: var(--crt);
   scrollbar-color: var(--line) transparent;
 }
+html, body { overflow-x: clip; }
 body {
   margin: 0;
   background: var(--bg);
@@ -543,8 +544,7 @@ html[dir="rtl"] .row .issuer, html[dir="rtl"] .row .log { text-align: right; }
 .score.inline b { font-size: var(--fs-4); }
 .alert .what { display: grid; gap: var(--sp-1); min-width: 0; }
 .alert .domain { font-family: var(--font-mono); font-size: var(--fs-4); overflow-wrap: anywhere; }
-.alert .meta { display: flex; flex-wrap: wrap; gap: 0 var(--sp-2); color: var(--muted); font-size: var(--fs-2); }
-.alert .meta > span:not(:first-child):not(.chip)::before { content: "·"; margin-inline-end: var(--sp-2); color: var(--line); }
+.alert .meta { display: flex; flex-wrap: wrap; gap: 0 var(--sp-4); color: var(--muted); font-size: var(--fs-2); }
 .chips { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
 .chip { flex: none; padding: 0 var(--sp-2); border: var(--hairline) solid var(--rule); border-radius: var(--r-2); color: var(--muted); font-size: var(--fs-1); line-height: var(--lh-ui); white-space: nowrap; }
 .chip.status-new { border-color: var(--crt); color: var(--crt); }

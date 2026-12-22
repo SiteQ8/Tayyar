@@ -67,15 +67,16 @@ export function nameNode(domain, className = 'name') {
 
 const locale = () => (ui.lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB');
 
+// The interface writes Arabic without vowel marks, and Intl adds one to the word for seconds.
+const plain = (words) => words.replace(/[\u064B-\u0652]/g, '');
+
 export function relTime(when) {
   const msTime = typeof when === 'number' ? when * 1000 : Date.parse(when);
   const secs = Math.round((msTime - Date.now()) / 1000);
   const rtf = new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' });
   const abs = Math.abs(secs);
-  if (abs < 60) return rtf.format(secs, 'second');
-  if (abs < 3600) return rtf.format(Math.round(secs / 60), 'minute');
-  if (abs < 86400) return rtf.format(Math.round(secs / 3600), 'hour');
-  return rtf.format(Math.round(secs / 86400), 'day');
+  const [value, unit] = abs < 60 ? [secs, 'second'] : abs < 3600 ? [secs / 60, 'minute'] : abs < 86400 ? [secs / 3600, 'hour'] : [secs / 86400, 'day'];
+  return plain(rtf.format(Math.round(value), unit));
 }
 
 export function date(seconds) {
@@ -86,7 +87,7 @@ export function date(seconds) {
 export function span(seconds) {
   const s = Math.max(1, Math.round(seconds));
   const [value, unit] = s < 90 ? [s, 'second'] : s < 5400 ? [Math.round(s / 60), 'minute'] : [Math.round(s / 3600), 'hour'];
-  return new Intl.NumberFormat(locale(), { style: 'unit', unit, unitDisplay: 'long' }).format(value);
+  return plain(new Intl.NumberFormat(locale(), { style: 'unit', unit, unitDisplay: 'long' }).format(value));
 }
 
 export function clock(seconds) {
@@ -442,6 +443,7 @@ function evidenceLines(e) {
     });
     return f;
   };
+  const odd = (c) => ({ char: c.char, code: c.code, script: document.createTextNode(t(`script_${c.script}`)) });
   switch (e.reason) {
     case 'embedded-domain':
       return [line(...(e.form === 'hyphens' ? tn('ev_embedded_hyphens', { domain: e.domain, written: e.written }) : tn('ev_embedded', { domain: e.domain })))];
@@ -452,7 +454,7 @@ function evidenceLines(e) {
     case 'subdomain':
       return [line(...tn('ev_subdomain', { label: e.label }))];
     case 'homoglyph':
-      return (e.chars || []).map((c) => line(...tn('ev_char', { char: c.char, code: c.code, script: document.createTextNode(t(`script_${c.script}`)), as: c.as })));
+      return (e.chars || []).map((c) => line(...(c.as ? tn('ev_char', { ...odd(c), as: c.as }) : tn('ev_char_dropped', odd(c)))));
     case 'swap':
       return (e.swaps || []).map((s) => line(...tn('ev_swap', { from: s.from, to: s.to })));
     case 'typo':

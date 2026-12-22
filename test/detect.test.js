@@ -24,7 +24,7 @@ test('folding maps look-alike letters, marks and Arabic variants to one form', (
   assert.equal(fold('الکويت'), fold('الكويت'), 'Persian kaf');
   assert.equal(fold('الكوىت'), fold('الكويت'), 'dotless yeh');
   assert.equal(fold('مكافأة'), 'مكافاه', 'hamza and teh marbuta');
-  assert.equal(fold('تَحْقِيق'), 'تحقيق', 'short vowels');
+  assert.equal(fold('ت\u064Eح\u0652ق\u0650يق'), 'تحقيق', 'short vowels');
   assert.equal(fold('٢٠٢٦'), '2026', 'Arabic digits');
 });
 
