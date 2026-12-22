@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- The Arabic of the interface, the site and the README is written again in plainer words, without vowel marks. An alert is now new, acknowledged, closed or false (جديد، قيد المتابعة، مغلق، تنبيه كاذب), and a precertificate is شهادة تمهيدية.
+- A character that adds no letter, such as the tatweel, is explained as dropped before comparing. The interface used to say that it reads as nothing.
+- The site is shorter and opens with a notice on the first visit. It has a tour and an About page in both languages.
+- The pictures are taken again from a run against practice logs, with made up names only.
+
 ## 0.4.0 (6 November 2026)
 
 - The interface is refined on one scale of type, spacing and colour, which a test enforces, with complete light and dark themes and stronger contrast in the light one.

@@ -91,7 +91,7 @@ test('Arabic prose in the README ends each sentence with its only full stop', ()
     if (!/^[\u0600-\u06FF*]/.test(t)) continue; // headings, tables and code are not prose
     const prose = t
       .replace(/`[^`]*`/g, 'CODE')
-      .replace(/https?:\/\/\S+/g, 'URL')
+      .replace(/https?:\/\/[^\s)]+/g, 'URL')
       .replace(/[\w-]+(?:\.[\w-]+)+/g, 'NAME');
     const stops = [...prose.matchAll(/\./g)].map((m) => m.index);
     for (const i of stops) assert.equal(i, prose.length - 1, `full stop mid-sentence: ${t}`);
@@ -153,7 +153,8 @@ test('the site is complete in both languages and loads nothing from elsewhere', 
     const ref = m[1];
     if (/^https:\/\/(github\.com\/SiteQ8\/Tayyar|tayyar\.3li\.info\/)/.test(ref)) continue;
     assert.ok(!/^[a-z]+:/.test(ref), `${ref} would load from elsewhere`);
-    assert.ok(statSync(join(root, 'docs', ref)).isFile(), `${ref} is missing`);
+    // A link to a folder opens its index page.
+    assert.ok(statSync(join(root, 'docs', ref.endsWith('/') ? `${ref}index.html` : ref)).isFile(), `${ref} is missing`);
   }
 
   // Every typeface the site serves sits beside its licence.
@@ -186,7 +187,7 @@ test('the site is complete in both languages and loads nothing from elsewhere', 
     .map((m) => ({ reason: m[1], name: m[2].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&') }));
   assert.ok(names.length >= 4 && rows.length === 10, 'the sample names and the ten reasons are on the page');
   const extra = ['Example.COM.verify-account.test', 'https://example.com.verify-account.test/login?next=1', '*.examp1e.test', 'exarnple.test',
-    'xn--mgbh0fb.test', 'مِثال.test', 'example.com', 'login.example.net', 'ｅｘａｍｐｌｅ.test', 'exmaple-support.test', 'example-com-login.test', 'nothing.test', 'a b'];
+    'xn--mgbh0fb.test', 'م\u0650ثال.test', 'example.com', 'login.example.net', 'ｅｘａｍｐｌｅ.test', 'exmaple-support.test', 'example-com-login.test', 'nothing.test', 'a b'];
   for (const name of [...names, ...rows.map((r) => r.name).filter((n) => !n.startsWith('\\')), ...extra]) {
     const host = hostFrom(name);
     const want = host ? JSON.stringify(detectDomain(host, watchlist)) : '[]';

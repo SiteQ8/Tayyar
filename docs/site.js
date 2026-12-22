@@ -1,7 +1,6 @@
 // Shows the page in Arabic or English, runs Tayyar's own name check for the
-// "Try a name" panel, and plays the page's few motions. It is loaded in the
-// head, so the language is set before anything is drawn and the wrong one
-// never flashes.
+// "Try a name" panel, and draws the evidence on the name. It is loaded in the
+// head, so the language is set before anything is drawn.
 (function (global) {
   'use strict';
   var doc = global.document;
@@ -9,7 +8,7 @@
   root.classList.add('js');
 
   // ---------- Language: remembered, and Arabic unless the browser says otherwise ----------
-  var TITLES = { ar: 'تيّار | كل اسم يقلّد علامتك', en: 'Tayyar | Every name that imitates your brand' };
+  var TITLES = { ar: 'تيار | كل اسم يقلد علامتك', en: 'Tayyar | Every name that imitates your brand' };
   var langListeners = [];
   function setLang(lang) {
     root.lang = lang;
@@ -21,6 +20,12 @@
       // Not remembered, still switched.
     }
     langListeners.forEach(function (fn) { fn(lang); });
+  }
+  // The About page has an address in each language.
+  function aboutLinks() {
+    Array.prototype.forEach.call(doc.querySelectorAll('a[href="about/"], a[href="about/en/"]'), function (a) {
+      a.setAttribute('href', root.lang === 'en' ? 'about/en/' : 'about/');
+    });
   }
   var saved = null;
   try {
@@ -441,35 +446,35 @@
     ar: {
       sev: { high: 'عالية', medium: 'متوسطة', low: 'منخفضة' },
       like: 'يشبه {name}',
-      none: 'لا يطابق أي إدخال في القائمة هذا الاسم.',
-      invalid: 'هذا ليس اسم نطاق صالحاً.',
+      none: 'هذا الاسم لا يشبه شيئا في القائمة.',
+      invalid: 'هذا ليس اسم نطاق صحيحا.',
       reason: {
-        keyword: 'كلمة العلامة', subdomain: 'العلامة نطاق فرعي', 'lure-word': 'كلمة استدراج', 'embedded-domain': 'النطاق الحقيقي بداخله',
-        homoglyph: 'حروف متشابهة', swap: 'محارف مستبدلة', typo: 'خطأ إملائي', 'tld-swap': 'امتداد آخر', idn: 'حروف دولية', pattern: 'نمطك'
+        keyword: 'كلمة العلامة', subdomain: 'العلامة نطاق فرعي', 'lure-word': 'كلمة استدراج', 'embedded-domain': 'النطاق الحقيقي داخله',
+        homoglyph: 'حروف متشابهة', swap: 'حروف مستبدلة', typo: 'خطأ إملائي', 'tld-swap': 'امتداد آخر', idn: 'حروف غير إنجليزية', pattern: 'نمط من قائمتك'
       },
       ev: {
-        embedded: 'كُتب النطاق الحقيقي {domain} داخل هذا الاسم.',
-        embeddedHyphens: 'كُتب النطاق الحقيقي {domain} بواصلات مكان النقاط، أي {written}.',
-        tldSwap: 'الاسم {name} بالامتداد {ending}، بينما تستعمل العلامة {real}.',
-        keyword: 'يحتوي على {word}.',
-        subdomain: 'تقع الكلمة في النطاق الفرعي {label}.',
-        char: '{char} برمز {code} {script}، ويُقرأ {as}.',
-        charDropped: '{char} برمز {code} {script}، ويُحذف قبل المقارنة.',
-        swap: 'يحل {from} محل {to}.',
-        typo1: 'يبعد {piece} عن {word} حرفاً واحداً.',
-        typo2: 'يبعد {piece} عن {word} حرفين.',
+        embedded: 'النطاق الحقيقي {domain} مكتوب داخل هذا الاسم.',
+        embeddedHyphens: 'النطاق الحقيقي {domain} مكتوب بشرطات مكان النقاط، هكذا {written}.',
+        tldSwap: 'الاسم {name} بالامتداد {ending}، وامتداد العلامة {real}.',
+        keyword: 'فيه كلمة {word}.',
+        subdomain: 'الكلمة في النطاق الفرعي {label}.',
+        char: '{char} {script} رمزه {code}، ويقرأ {as}.',
+        charDropped: '{char} رمزه {code} ولا يزيد حرفا، فيحذف قبل المقارنة.',
+        swap: 'كتب {from} مكان {to}.',
+        typo1: 'يختلف {piece} عن {word} في حرف واحد.',
+        typo2: 'يختلف {piece} عن {word} في حرفين.',
         lure: 'كلمات الاستدراج: {words}.',
-        idn: 'تكتبه الشهادة هكذا {ascii}.',
+        idn: 'صورته في الشهادة {ascii}.',
         pattern: 'يطابق التعبير {pattern}.'
       },
       script: {
-        cyrillic: 'حرف كيريلي', greek: 'حرف يوناني', armenian: 'حرف أرمني', arabic_variant: 'صورة أخرى لحرف عربي',
-        latin_marked: 'حرف لاتيني بعلامة', latin_variant: 'صورة أخرى لحرف لاتيني', fullwidth: 'حرف عريض', other: 'حرف من خط آخر'
+        cyrillic: 'حرف كيريلي', greek: 'حرف يوناني', armenian: 'حرف أرمني', arabic_variant: 'حرف عربي بصورة أخرى',
+        latin_marked: 'حرف لاتيني عليه حركة', latin_variant: 'حرف لاتيني بصورة أخرى', fullwidth: 'حرف عريض', other: 'حرف من أبجدية أخرى'
       },
-      legend: { brand: 'العلامة', odd: 'محرف مشابه', lure: 'كلمة استدراج' },
+      legend: { brand: 'العلامة', odd: 'حرف دخيل', lure: 'كلمة استدراج' },
       comma: '، ',
-      copied: 'نُسخ الأمر.',
-      selected: 'تعذّر النسخ فحدّدنا الأمر لتنسخه بنفسك.'
+      copied: 'نسخ الأمر وصار جاهزا للصق.',
+      selected: 'لم يسمح المتصفح بالنسخ، فحددنا الأمر لتنسخه بنفسك.'
     },
     en: {
       sev: { high: 'High', medium: 'Medium', low: 'Low' },
@@ -487,7 +492,7 @@
         keyword: 'It contains {word}.',
         subdomain: 'The word sits in the subdomain {label}.',
         char: '{char} ({code}) is {script}, and reads as {as}.',
-        charDropped: '{char} ({code}) is {script}, and is dropped before comparing.',
+        charDropped: '{char} ({code}) adds no letter, and is dropped before comparing.',
         swap: '{from} stands in for {to}.',
         typo1: '{piece} is one letter away from {word}.',
         typo2: '{piece} is 2 letters away from {word}.',
@@ -631,12 +636,6 @@
   }
 
   // ---------- Wiring, once the page is there ----------
-  function ms(name, fallback) {
-    var v = global.getComputedStyle(root).getPropertyValue(name).trim();
-    var n = parseFloat(v);
-    return isNaN(n) ? fallback : (/ms$/.test(v) ? n : n * 1000);
-  }
-
   function copyText(text) {
     if (global.navigator && global.navigator.clipboard && global.isSecureContext) return global.navigator.clipboard.writeText(text);
     return new Promise(function (resolve, reject) {
@@ -660,12 +659,14 @@
   doc.addEventListener('DOMContentLoaded', function () {
     var calm = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var announce = doc.getElementById('announce');
+    langListeners.push(aboutLinks);
+    aboutLinks();
 
     doc.getElementById('lang').addEventListener('click', function () {
       setLang(root.lang === 'ar' ? 'en' : 'ar');
     });
 
-    // Copy buttons: the hero's and the band's.
+    // The command and its copy button.
     Array.prototype.forEach.call(doc.querySelectorAll('[data-copy]'), function (button) {
       var timer = 0;
       button.addEventListener('click', function () {
@@ -696,15 +697,12 @@
       chips.forEach(function (chip) { chip.setAttribute('aria-pressed', String(chip.getAttribute('data-name') === input.value.trim())); });
     }
     function draw(animate) {
-      out.style.setProperty('--mark-delay', '0ms');
       out.classList.toggle('is-drawing', animate && !calm);
       renderTry(out, input.value);
       press();
     }
     if (input && out) {
       if (input.value === DEFAULT_NAME.ar && root.lang === 'en') input.value = DEFAULT_NAME.en;
-      // The evidence appears on the name once the slip has opened.
-      out.style.setProperty('--mark-delay', Math.round(ms('--t-open', 1000) * 0.6) + 'ms');
       renderTry(out, input.value);
       press();
       input.addEventListener('input', function () {
@@ -724,30 +722,17 @@
       });
     }
 
-    // Each section's parts play their entrance as they come on screen. Nothing is hidden
-    // before that, so a jump down the page, a link to a section or a print shows everything.
+    // The drawing moves for a few seconds when it comes on screen, then rests. The odd letter
+    // of the pair is marked at the same moment.
     if ('IntersectionObserver' in global && !calm) {
-      var seen = new IntersectionObserver(function (entries) {
+      var once = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-in');
-            seen.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-in');
+          once.unobserve(entry.target);
         });
-      });
-      Array.prototype.forEach.call(doc.querySelectorAll('[data-reveal], .pair-odd'), function (node) {
-        // What is already on the first screen is not replayed.
-        if (node.getBoundingClientRect().top < global.innerHeight) return;
-        seen.observe(node);
-      });
-    }
-
-    // The current moves only while it is on screen.
-    var flow = doc.getElementById('flow');
-    if (flow && 'IntersectionObserver' in global && !calm) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) { flow.classList.toggle('is-moving', entry.isIntersecting); });
-      }, { threshold: 0.2 }).observe(flow);
+      }, { threshold: 0.2 });
+      Array.prototype.forEach.call(doc.querySelectorAll('#flow, .pair-odd'), function (node) { once.observe(node); });
     }
 
     // The row of screens follows a mouse dragged across it, as it already follows a finger,

@@ -1,56 +1,46 @@
-# تيّار · Tayyar
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
+    <img src="docs/about/logo.svg" height="84" alt="Tayyar">
+  </picture>
+</p>
+<!-- /logo -->
+
+# Tayyar (تيار)
 
 **[tayyar.3li.info](https://tayyar.3li.info)**
 
 <div dir="rtl">
 
-**تيّار** أداة مفتوحة المصدر تقرأ سجلات شفافية الشهادات العامة باستمرار، فتبث كل شهادة TLS جديدة لحظة تسجيلها وتفحص كل اسم فيها بمقارنته بقائمة مراقبتك، لذا تكشف نطاقات التصيد وانتحال العلامات لحظة إصدار شهاداتها بواجهة كاملة بالعربية والإنجليزية.
+**تيار** خادم تشغله على جهازك فيقرأ سجلات شفافية الشهادات العامة أولا بأول، ويقارن كل اسم في كل شهادة جديدة بقائمة علاماتك، فإذا ظهر نطاق يقلد علامة منها نبهك إليه وبين لك السبب، وواجهته بالعربية والإنجليزية.
 
-تجد الموقع والشاشات على [tayyar.3li.info](https://tayyar.3li.info) بالعربية والإنجليزية، وفيه تجرّب اسماً في متصفحك فترى ما يراه تيّار فيه.
+في الموقع [tayyar.3li.info](https://tayyar.3li.info) صور الواجهة وفحص تجربه في متصفحك قبل أن تشغل شيئا.
 
-![الواجهة بالعربية وفيها البث الحي وأرقامه](docs/img/live-ar.png)
+![شاشة البث وفيها أرقامه والشهادات الواردة وجهات الإصدار](docs/img/live-ar.png)
 
-## ما يقدّمه
+## ما يفعله
 
-يقرأ تيّار نوعي السجلات معاً، أي السجلات التي تتبع RFC 6962 والسجلات الثابتة، ويتحقق من توقيع كل رأس شجرة قبل أن يثق بحجمها، ثم يبث الشهادات عبر WebSocket دون أي مكتبة خارجية.
+- يقرأ نوعي السجلات، أي ما كان على مواصفة RFC 6962 وما يوزع قيوده في ملفات ثابتة، ويتحقق من توقيع السجل على رأس شجرته قبل أن يعتمد حجمها.
+- يكشف التقليد بحرف من أبجدية أخرى، أو برقم مكان حرف، أو بخطأ إملائي، أو بامتداد آخر، أو بكتابة نطاقك الحقيقي داخل نطاق غيره، ويوحد الحروف العربية التي تلتبس كالكاف الفارسية مع العربية والألف المقصورة مع الياء.
+- يعطي كل تنبيه درجة من 100 ويرسم دليلها على الاسم نفسه، فتظهر حروف العلامة والحرف الدخيل وكلمات الاستدراج.
+- ينقل التنبيه من جديد إلى قيد المتابعة ثم إلى مغلق أو تنبيه كاذب ومعه ملاحظتك، وما تعده تنبيها كاذبا لا يعود إليك مع العلامة نفسها.
+- يرسل التنبيهات الجديدة إلى أي عنوان ويب بصيغة JSON أو نصا قصيرا، ويوقعها إذا حددت مفتاحا سريا، ويبث الشهادات والتنبيهات على مسارات WebSocket.
+- يحتفظ بآخر نصف مليون شهادة لتبحث فيها، ويعرض أكثر جهات الإصدار والامتدادات ورودا في آخر ساعة وحالة كل سجل وكم تأخر عنه.
 
-ويكشف الأسماء التي تقلّد علاماتك بحروف من خطوط أخرى أو بأرقام مكان الحروف أو بأخطاء إملائية أو بامتداد آخر أو بنطاقك الحقيقي مكتوباً داخل نطاق آخر، بالإضافة إلى أنه يوحّد الحروف العربية المتشابهة كالكاف الفارسية والعربية والياء والألف المقصورة.
-
-ولكل تنبيه درجة من مئة وأسباب مشروحة بكلمات واضحة وحالة تنقله فيها من جديد إلى قيد المتابعة ثم إلى مُعالَج أو إنذار خاطئ، مع ملاحظاتك وتصدير CSV واستعلام DNS عند الطلب.
-
-ويشرح كل تنبيه نفسه، أي يرسم الاسم ويميّز فيه حروف العلامة والمحارف المشابهة وكلمات الاستدراج، ثم يذكر لكل سبب دليله كالحرف الكيريلي ورمزه أو الحرف البديل أو الخطأ الإملائي ومقداره، بينما يبقى الاسم الذي تعلّمه إنذاراً خاطئاً صامتاً لذلك الإدخال وتفرز التنبيهات بلوحة المفاتيح.
-
-ويرسل التنبيهات الجديدة إلى عناوين الويب بصيغة JSON أو نص، ويوقّع كل رسالة بمفتاح سري حتى يتأكد المستقبِل من مصدرها.
-
-علاوة على ذلك تبحث في آخر نصف مليون شهادة، وترى أكثر الجهات إصداراً في الساعة الأخيرة وحالة كل سجل ومقدار التأخر عنه.
-
-وتعرض صفحة السجلات كيف يعمل تيّار مرحلة بعد مرحلة، أي من السجلات المقروءة إلى الشهادات المبثوثة ثم الأسماء المفحوصة والتنبيهات والإشعارات، بأرقام حية منذ تشغيل الخادم، كما يقدّم المسار `/metrics` أرقامه بصيغة نصية تقرؤها أنظمة المراقبة.
-
-وتعمل الواجهة على الهاتف كما تعمل على الحاسوب، إذ تنتقل أقسامها إلى أسفل الشاشة قريباً من الإبهام، بينما تقول كل شاشة بوضوح إن تعذّر تحميلها وتعرض زراً لإعادة المحاولة، وترسم شاشتا التنبيهات والسجلات هيئتهما أثناء التحميل، بالإضافة إلى سمتين فاتحة وداكنة وأرقام بعرض واحد لا تهتز وهي تعدّ.
-
-## الشاشات
-
-![قائمة التنبيهات](docs/img/alerts-ar.png)
-
-![تفاصيل تنبيه وأسبابه](docs/img/alert-ar.png)
-
-![قائمة المراقبة وتجربة اسم](docs/img/watchlist-ar.png)
-
-<img src="docs/img/mobile-ar.png" width="300" alt="الواجهة على الهاتف وأقسامها في أسفل الشاشة">
+![تفاصيل تنبيه وفيها سبب كل نقطة من درجته](docs/img/alert-ar.png)
 
 ## كيف يعمل
 
-يجلب تيّار القائمة العامة للسجلات الموثوقة ويختار منها ما يقبل الشهادات اليوم، ثم يشغّل لكل سجل عاملاً مستقلاً يقرأ رأس الشجرة الموقَّع ويتحقق من توقيعه، فإن كبرت الشجرة جلب المدخلات الجديدة إما عبر `get-entries` وإما من ملفات tile.
+يأخذ تيار من قائمة Google للسجلات الموثوقة ما يقبل الشهادات اليوم، ويشغل لكل سجل قارئا مستقلا يتحقق من رأس الشجرة ثم يجلب القيود الجديدة، فإذا رد السجل بالرمز 429 خفف الطلب عليه ثم زاده بالتدريج.
 
-بعد ذلك يحذف تيّار النسخ المكررة لأن كل شهادة تُسجَّل في سجلين أو ثلاثة، ثم يحلل الشهادة مرة واحدة ويبثها، بينما يتعلم من ردود كل سجل حجم الدفعة التي يقبلها ويخفف ضغطه إن ردّ السجل بالرمز 429 ثم يرفعه تدريجياً، لذا يواكب السجلات المزدحمة دون أن يثقل عليها.
+وتسجل الشهادة الواحدة في سجلين أو ثلاثة، فيسقط تيار النسخ المكررة ويحلل كل شهادة مرة واحدة ويبثها، ثم يقارن أسماءها بقائمة المراقبة، وإذا تكرر الاسم نفسه خلال يوم أضافه إلى تنبيهه الأول بدل أن يصدر له تنبيها جديدا.
 
-ثم يفحص كل اسم في الشهادة بمقارنته بقائمة المراقبة، فإن شابه علامة رفع تنبيهاً بدرجته وأسبابه وأرسله إلى عناوين الويب، بينما يُحسب ظهور الاسم نفسه خلال يوم تكراراً للتنبيه المفتوح لا تنبيهاً جديداً.
-
-وفي تجربة حية بتاريخ 25 سبتمبر 2026 قرأ تيّار 49 سجلاً، فبث نحو 1,200 شهادة فريدة في الثانية مستهلكاً قرابة ربع نواة واحدة من المعالج.
+وفي تجربة يوم 25 سبتمبر 2026 قرأ 49 سجلا وأخرج منها نحو 1,200 شهادة غير مكررة في الثانية، بربع نواة تقريبا من المعالج.
 
 ## التشغيل
 
-يعمل تيّار على Node 22 أو أحدث دون أي مكتبة خارجية، ولا يحتاج إلى تثبيت إذ يكفي تشغيله عبر npx، ثم تفتح العنوان المحلي وتضيف علاماتك إلى قائمة المراقبة من الواجهة، بينما يحفظ الخيار `--data` القائمة والتنبيهات بين مرات التشغيل:
+يعمل تيار على Node 22 أو أحدث بلا تثبيت ولا مكتبات إضافية، والخيار `--data` يحفظ القائمة والتنبيهات بين مرة وأخرى:
 
 </div>
 
@@ -61,7 +51,7 @@ npx github:SiteQ8/Tayyar serve --data ./tayyar-data
 
 <div dir="rtl">
 
-وحين يصل إليه غيرك فاحمِه برمز وصول لا يقل عن اثني عشر حرفاً، ويمكنك أن ترسل التنبيهات إلى عنوان ويب يوقّع تيّار رسائله إليه:
+إذا احتاج فريقك إلى الوصول إليه فاحمه برمز وصول لا يقل عن 12 حرفا، ولك أن ترسل التنبيهات إلى نظامك موقعة:
 
 </div>
 
@@ -73,7 +63,7 @@ TAYYAR_TOKEN='a long random secret' npx github:SiteQ8/Tayyar serve \
 
 <div dir="rtl">
 
-ومن سطر الأوامر تجرّب الأسماء بمقارنتها بملف قائمة مراقبة، أو تتابع البث فيطبع ما يقلّد علاماتك فقط:
+ومن سطر الأوامر تختبر اسما على قائمتك، أو تتابع البث فلا يطبع إلا ما يطابقها:
 
 </div>
 
@@ -86,77 +76,42 @@ npx github:SiteQ8/Tayyar logs --probe
 
 <div dir="rtl">
 
-تجد المسارات وحقول الرسائل وواجهة البرمجة في القسم الإنجليزي أدناه لأنها أسماء تقنية لا تتغير بين اللغتين، وكلها مثبتة باختبارات تفشل إن تغيّر أي حقل منها.
+وشرح الخيارات والمسارات وحقول الرسائل في القسم الإنجليزي أدناه، لأنها أسماء تقنية لا تتغير بين اللغتين.
 
-## الأمان والخصوصية
+## الخصوصية
 
-لا ترسل الواجهة أي طلب إلى طرف ثالث ولا تحمّل خطوطاً من الخارج، إذ يأتي خطها Readex Pro الذي تُكتب به العربية والإنجليزية مع تيّار نفسه، ويستمع الخادم على العنوان المحلي ما لم تطلب غير ذلك، فإن ضبطت رمز الوصول طلبه لكل قراءة وكل تغيير وكل بث.
+لا تتصل الواجهة بأي جهة خارجية وخطها يأتي معها، ويستمع الخادم على جهازك فقط ما لم تغير ذلك، ولا يقبل تعديلا إلا من الصفحة نفسها، وإذا حددت رمز وصول طلبه لكل قراءة وكل تعديل وكل بث.
 
-ولا يقبل الخادم أي تغيير إلا من الصفحة نفسها، ولا يستعلم عن DNS لأي اسم إلا حين تطلب ذلك أو تشغّل الخيار `--resolve`، لأن الاستعلام قد يُعلم صاحب النطاق بأن أحداً سأل عنه.
-
-## التطوير
-
-تُفرض قواعد المشروع باختبارات تفشل عند مخالفتها، ومنها مطابقة العدد والمعدود في الواجهة العربية وخلوّ الجمل العربية من النقاط في وسطها وخلوّ الملفات من الشرطات الطويلة وثبات حقول الرسائل واكتمال الموقع باللغتين وألا يكتب ملف أنماط الواجهة أي مقاس أو مسافة أو لون خارج قيم تصميمها المعرّفة، وتعمل كلها دون اتصال لأنها تستخدم بيانات حقيقية سُجّلت من السجلات:
-
-</div>
-
-```sh
-npm test
-npm run preflight
-```
-
-<div dir="rtl">
+ولا يستعلم تيار عن اسم في DNS إلا بطلب منك أو بالخيار `--resolve` عند التشغيل، لأن الاستعلام قد ينبه صاحب النطاق إلى أن أحدا سأل عنه.
 
 ## إخلاء المسؤولية
 
-يُشارَك تيّار ليبيّن كيف تعمل مراقبة شفافية الشهادات، لذا يُقدَّم كما هو دون أي ضمان، ولا يتحمل صاحبه أي مسؤولية عن طريقة استخدامه أو عن أي قرار يُتخذ بناءً على نتائجه.
+نشر تيار ليبين كيف تعمل مراقبة شفافية الشهادات، فهو متاح كما هو بلا ضمان، ولا يتحمل صاحبه مسؤولية استخدامه ولا ما يبنى على نتائجه من قرارات، واحترام سياسة كل سجل تقرؤه مسؤوليتك أنت.
 
-والتنبيهات تقديرات آلية، أي أن الاسم الذي يُنبَّه عليه ليس دليلاً على أن أحداً أخطأ، كما أن الاسم الذي لا يُنبَّه عليه ليس دليلاً على سلامته.
-
-وأسماء العلامات والنطاقات في شاشات التنبيهات وقائمة المراقبة وفي أمثلة هذا الملف متخيَّلة ومحجوزة للأمثلة، بينما يعرض البث الحي شهادات عامة من سجلات الشفافية، فلا يعني ظهور أي اسم ادعاءً على أحد ولا ارتباطاً به.
-
-ثم إنك تشغّل تيّار على جهازك بنفسك، لذا تتحمل مسؤولية استخدامه واحترام سياسة الاستخدام لكل سجل يقرؤه.
-
-## الترخيص
-
-الشيفرة متاحة بترخيص MIT، بينما يأتي خط Readex Pro بترخيص SIL Open Font License 1.1 الموجود بجانبه في `web/fonts/OFL.txt`، أما الملف `readex-pro-figures.woff2` فنسخة معدّلة منه تجعل الأرقام بعرض واحد وتخضع للترخيص نفسه، بالإضافة إلى خط Geologica الذي يستخدمه الموقع بالترخيص نفسه الموجود بجانبه في `docs/fonts/geologica-OFL.txt`.
+والتنبيه تقدير آلي، فورود اسم فيه لا يثبت أن أحدا أخطأ وغياب اسم عنه لا يثبت أنه سليم، والأسماء في الصور والأمثلة مختلقة، أما البث الذي تراه على جهازك فشهادات عامة من السجلات.
 
 </div>
 
 ## What it is
 
-**Tayyar** (Arabic for a current, as in a stream) is an open source tool that reads the public Certificate Transparency logs continuously, streams every new TLS certificate the moment it is logged, and checks every name on it against your watchlist. Names that imitate your brands become alerts with a score, the reasons in plain words, and a status you work through, in a full interface in Arabic and English.
+**Tayyar** (Arabic for a current) is a server you run on your own machine. It reads the public Certificate Transparency logs as they grow, compares every name on every new certificate with a watchlist of your brands, and raises an alert, with its reasons, when one of them is imitated. The interface is in Arabic and English.
 
-The site, with screenshots and a name you can try in your browser, is at [tayyar.3li.info](https://tayyar.3li.info).
+The site, [tayyar.3li.info](https://tayyar.3li.info), has the pictures and a check you can try in your browser before you run anything.
 
-![The interface in English, showing the live stream, its figures and the top issuers](docs/img/live-en.png)
+![The live screen, with its figures, the certificates arriving and their issuers](docs/img/live-en.png)
 
-## What sets it apart
+## What it does
 
-- Look-alike detection that understands Arabic. Names are folded before they are compared: Cyrillic, Greek and Armenian letters that look Latin, letters with marks, full width letters, the Persian kaf and yeh, the dotless yeh, teh marbuta and Arabic digits all map to one form.
-- Alerts that explain themselves. The name is drawn with the brand's letters, the look-alike characters and the lure words marked, and each reason shows its evidence: the script and code point of a look-alike letter, the digit standing in for a letter, how many letters a misspelling is away. The watchlist's name tester shows the same.
-- Alerts you can work through: new, acknowledged, resolved or false positive, with notes, CSV export and a DNS lookup on demand. The same name seen again within a day counts as a repeat, not a new alert, and a false positive stays quiet for good. The keys `j` and `k` move through the list, `a`, `r` and `f` triage.
-- A How it works panel that counts every stage live, from the logs read to the alerts raised, and `/metrics` in the Prometheus text format.
-- An interface that works on a phone as well as on a desk: the tabs move to the bottom of the screen within reach of a thumb, every view says plainly when a load fails and offers to try again, Alerts and Logs show their shape while they load, and there are light and dark themes, with digits on one width so figures hold still as they count.
-- Signed webhooks, as the full alert in JSON or as a short `{"text": ...}` message.
-- Both kinds of CT log: RFC 6962 logs, and static CT API logs served as tiles, with each log's signature checked on every tree head.
-- No dependencies. Node 22 or later, and it listens on 127.0.0.1 unless told otherwise.
-
-## Screens
-
-![Alerts by status and severity](docs/img/alerts-en.png)
-
-![An alert's reasons, triage, DNS and certificate](docs/img/alert-en.png)
-
-![The watchlist, with a name tested against it](docs/img/watchlist-en.png)
-
-![Every log's state, tree size and lag](docs/img/logs-en.png)
-
-<img src="docs/img/mobile-ar.png" width="300" alt="The interface on a phone, in Arabic, with its tabs at the bottom of the screen">
+- Reads both kinds of log, those that follow RFC 6962 and the static ones that serve their entries as tiles, and checks the log's signature on every tree head before it trusts the size.
+- Finds names that imitate a brand with a letter from another script, a digit for a letter, a misspelling, another ending, or the brand's real domain written inside another one. Letters that read alike are folded before comparing, Arabic ones included: the Persian and Arabic kaf, the alef maksura and the yeh, the teh marbuta and the heh, and Arabic digits.
+- Gives each alert a score out of 100 and draws the evidence on the name itself: the brand's letters, the odd letter with its code point, and the lure words.
+- Takes an alert from new to acknowledged, then to resolved or false positive, with your note. The same name seen again within a day is added to its first alert, and a name marked as a false positive does not come back for that entry. The keys `j` and `k` move through the list, and `a`, `r` and `f` set the status.
+- Sends new alerts to webhooks, signed when a secret is set, and streams certificates and alerts over WebSocket.
+- Keeps the last 500,000 certificates for search, and shows the issuers and endings of the last hour, the state of every log and how far behind it the reader is. `/metrics` gives the figures in the Prometheus text format.
 
 ## How it works
 
-1. It loads Google's public list of trusted CT logs and keeps the logs that accept certificates today: usable or qualified, with a temporal shard that is current.
+1. It loads Google's public list of trusted CT logs and keeps those that accept certificates today: usable or qualified, with a temporal shard that is current.
 2. It runs one watcher per log. Each watcher reads the signed tree head (`get-sth`, or `/checkpoint` for static CT logs) and checks the log's signature on it.
 3. It fetches the new entries: `get-entries` from RFC 6962 logs, data tiles and `/issuer/` from static CT logs.
 4. It drops the copies of a certificate that arrive from other logs, parses each certificate once, and broadcasts it.
@@ -218,6 +173,8 @@ A brand has its real domains, whose names and subdomains never raise alerts, and
 | `lure-word` | plus 15 | the name also carries a word such as login, verify, pay, parcel or fines, or an Arabic one such as دفع |
 | `idn` | plus 5 | the name is internationalised |
 | `pattern` | 45, 65 or 85 | a regular expression on the watchlist matched, at its low, medium or high severity |
+
+![An alert's evidence, drawn on the name, with the reason behind each part of its score](docs/img/alert-en.png)
 
 Every finding also carries `evidence`, one entry per reason: where in the name it sits (`at`, code point positions in the name as displayed, Unicode form included) and what it found, such as `chars` for look-alike letters with their `script` and `code`, `swaps` for digits and letter pairs, the misspelled `piece` and its `distance`, the lure `words`, or the endings the brand really uses (`real`). Alerts keep it, the API returns it, and the interface draws it.
 
@@ -307,7 +264,7 @@ function signed(rawBody, header, secret) {
 
 ## Security and privacy
 
-The interface makes no third-party requests. Its typeface, Readex Pro, which sets both the Arabic and the English, ships with Tayyar and is served by the server itself. The server listens on 127.0.0.1 unless told otherwise. With an access token, sessions live in an `HttpOnly`, `SameSite=Strict` cookie, wrong tokens are limited to ten a minute per address, and changes are refused without the `x-tayyar-request` header. Names are looked up in DNS only when you ask, or with `--resolve`, because a lookup can tell the domain's owner that someone asked. The server limits WebSocket clients per address (`--max-per-ip`), disconnects clients that cannot keep up rather than slowing everyone down, and serves its pages with a strict Content Security Policy. Everything it streams is already public in the logs.
+The interface makes no requests to anyone but its own server, and its typeface, Readex Pro, ships with it. The server listens on 127.0.0.1 unless told otherwise. With an access token, sessions live in an `HttpOnly`, `SameSite=Strict` cookie, wrong tokens are limited to ten a minute per address, and changes are refused without the `x-tayyar-request` header. Names are looked up in DNS only when you ask, or with `--resolve`, because a lookup can tell the domain's owner that someone asked. The server limits WebSocket clients per address (`--max-per-ip`), disconnects clients that cannot keep up rather than slowing everyone down, and serves its pages with a strict Content Security Policy. Everything it streams is already public in the logs.
 
 ## Development
 
@@ -316,17 +273,55 @@ npm test            # unit and end-to-end tests, offline
 npm run preflight   # syntax, secret scan and README links, then the tests
 ```
 
-The tests run offline against real data recorded from public CT logs: part of a static CT data tile with its issuers, `get-entries` output, and signed tree heads. Project rules are enforced by failing tests rather than by review: Arabic number agreement in the interface, no full stop in the middle of an Arabic sentence, no long dashes anywhere, message fields that match this document, a site that is complete in both languages, and an interface stylesheet that writes no size, spacing or colour outside its design tokens.
+The tests run offline against data recorded from public CT logs: part of a static CT data tile with its issuers, `get-entries` output, and signed tree heads. They also check that the message fields match this document and that the interface and the site are complete in both languages.
 
 ## Disclaimer
 
-Tayyar is shared to show how Certificate Transparency monitoring works. It comes as is, without warranty of any kind, and its author accepts no liability for how it is used or for any decision based on its output.
+Tayyar is shared to show how Certificate Transparency monitoring works. It comes as is, without warranty of any kind, and its author accepts no liability for how it is used or for any decision based on its output. Respecting each log's usage policy is up to you.
 
-Alerts are automated guesses: a flagged name is not proof that anyone did anything wrong, and a name that is not flagged is not proof that it is safe.
+An alert is an automatic estimate: a name in it is not proof that anyone did anything wrong, and a name missing from it is not proof that it is safe. The names in the pictures and examples are made up, while the stream on your own machine is public certificates from the logs.
 
-The brands and domains in the alert and watchlist screens and in the examples here are invented, using names reserved for examples, while the live stream shows public certificates from CT logs. No name shown implies a claim against anyone or any affiliation.
+<!-- about -->
+## The author and the book
 
-You run Tayyar on your own machine, so how you use it, and respecting each log's usage policy, are up to you.
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+
+Tayyar is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). A change in the log format or a newly found look-alike letter goes into the tool and its tests, and that shows which explanation and which table in the book need updating. It adds:
+
+- The path of a certificate step by step, from the signed tree head in the log to the analyst’s alert (chapter 7, Cryptography and Trust Infrastructure)
+- A table of the letters the eye confuses in domain names, Arabic ones included (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+- An exercise in triage, taking alerts from new to resolved and noting why (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+
+The [About page](https://tayyar.3li.info/about/en/) shows where each of these lands in the book.
+
+<br clear="both">
+
+<div dir="rtl">
+
+## عن الأداة والكتاب
+
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+
+يعمل تيار على جهازك فيقرأ سجلات شفافية الشهادات العامة، ويعرض لفريق الأمن كل نطاق جديد يقلد علامات مؤسسته.
+
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+
+أي تغيير في مواصفة السجلات أو حرف مقلد جديد يدخل الأداة واختباراتها، فيعرف منه أي شرح وأي جدول في الكتاب يحتاج إلى تحديث.
+
+- طريق الشهادة خطوة بخطوة من رأس الشجرة الموقع في السجل إلى تنبيه المحلل (الفصل 5، التشفير)
+- جدول الحروف التي تلتبس على العين في أسماء النطاقات، ومنها حروف عربية (الفصل 7، أمن الشبكات)
+- تمرين في فرز التنبيهات من جديد إلى مغلق، مع تدوين سبب القرار (الفصل 14، مراقبة الأمن والعمليات الأمنية)
+
+في [صفحة عن الأداة](https://tayyar.3li.info/about/) موضع كل إضافة من فصول الكتاب.
+
+<br clear="both">
+
+</div>
+<!-- /about -->
 
 ## License
 
