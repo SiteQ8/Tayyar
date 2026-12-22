@@ -470,7 +470,7 @@ export const STRINGS = {
     signin_wrong: 'هذا الرمز غير صحيح.',
     signin_wait: 'محاولات كثيرة، فانتظر دقيقة ثم أعد المحاولة.',
     form_error: 'لم يحفظ ما كتبته: {detail}',
-    alert_count_label: 'التنبيهات حسب الحالة',
+    alert_count_label: 'التنبيهات بحسب الحالة',
     skip: 'انتقل إلى المحتوى',
     stream_lost: 'انقطع الاتصال بتيار، ويتوقف البث حتى يعود.',
     paused_note: 'البث موقوف مؤقتا، فالشهادات الجديدة تحسب ولا تعرض حتى تستأنفه.',
@@ -530,7 +530,7 @@ export const PLURALS = {
   },
   search_window: {
     en: { one: 'Searching the last certificate, logged in the past {span}.', other: 'Searching the last {n} certificates, those logged in the past {span}.' },
-    ar: { zero: 'لا شهادات للبحث فيها حتى الآن.', one: 'يشمل البحث آخر شهادة، ومدتها {span}.', two: 'يشمل البحث آخر شهادتين، ومدتهما {span}.', few: 'يشمل البحث آخر {n} شهادات، ومدتها {span}.', many: 'يشمل البحث آخر {n} شهادة، ومدتها {span}.', other: 'يشمل البحث آخر {n} شهادة، ومدتها {span}.' },
+    ar: { zero: 'لا شهادات للبحث فيها حتى الآن.', one: 'يشمل البحث آخر شهادة، وقد مضى على تسجيلها {span}.', two: 'يشمل البحث آخر شهادتين، ومضى على أقدمهما {span}.', few: 'يشمل البحث آخر {n} شهادات، ومضى على أقدمها {span}.', many: 'يشمل البحث آخر {n} شهادة، ومضى على أقدمها {span}.', other: 'يشمل البحث آخر {n} شهادة، ومضى على أقدمها {span}.' },
   },
   logs_healthy: {
     en: { one: '{n} healthy log of {total}', other: '{n} healthy logs of {total}' },
@@ -538,7 +538,7 @@ export const PLURALS = {
   },
   imported: {
     en: { one: 'Imported {n} entry', other: 'Imported {n} entries' },
-    ar: { zero: 'لم يستورد أي إدخال', one: 'استورد إدخال واحد', two: 'استورد إدخالان', few: 'استوردت {n} إدخالات', many: 'استورد {n} إدخالا', other: 'استورد {n} إدخال' },
+    ar: { zero: 'لم يستورد شيء من الملف', one: 'استورد عنصر واحد', two: 'استورد عنصران', few: 'استوردت {n} عناصر', many: 'استورد {n} عنصرا', other: 'استورد {n} عنصر' },
   },
   ev_typo: {
     en: { one: '{piece} is one letter away from {word}.', other: '{piece} is {n} letters away from {word}.' },

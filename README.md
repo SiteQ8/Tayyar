@@ -40,7 +40,7 @@
 
 ## التشغيل
 
-يعمل تيار على Node 22 أو أحدث بلا تثبيت ولا مكتبات إضافية، والخيار `--data` يحفظ القائمة والتنبيهات بين مرة وأخرى:
+يعمل تيار على Node 22 أو أحدث بلا تثبيت ولا مكتبات إضافية، والخيار <code dir="ltr">--data</code> يحفظ القائمة والتنبيهات بين مرة وأخرى:
 
 </div>
 
@@ -82,7 +82,7 @@ npx github:SiteQ8/Tayyar logs --probe
 
 لا تتصل الواجهة بأي جهة خارجية وخطها يأتي معها، ويستمع الخادم على جهازك فقط ما لم تغير ذلك، ولا يقبل تعديلا إلا من الصفحة نفسها، وإذا حددت رمز وصول طلبه لكل قراءة وكل تعديل وكل بث.
 
-ولا يستعلم تيار عن اسم في DNS إلا بطلب منك أو بالخيار `--resolve` عند التشغيل، لأن الاستعلام قد ينبه صاحب النطاق إلى أن أحدا سأل عنه.
+ولا يستعلم تيار عن اسم في DNS إلا بطلب منك أو بالخيار <code dir="ltr">--resolve</code> عند التشغيل، لأن الاستعلام قد ينبه صاحب النطاق إلى أن أحدا سأل عنه.
 
 ## إخلاء المسؤولية
 
@@ -107,7 +107,7 @@ The site, [tayyar.3li.info](https://tayyar.3li.info), has the pictures and a che
 - Gives each alert a score out of 100 and draws the evidence on the name itself: the brand's letters, the odd letter with its code point, and the lure words.
 - Takes an alert from new to acknowledged, then to resolved or false positive, with your note. The same name seen again within a day is added to its first alert, and a name marked as a false positive does not come back for that entry. The keys `j` and `k` move through the list, and `a`, `r` and `f` set the status.
 - Sends new alerts to webhooks, signed when a secret is set, and streams certificates and alerts over WebSocket.
-- Keeps the last 500,000 certificates for search, and shows the issuers and endings of the last hour, the state of every log and how far behind it the reader is. `/metrics` gives the figures in the Prometheus text format.
+- Keeps the last 500,000 certificates for search, and shows the issuers and endings of the last hour, the state of every log and how far behind it the reader is. `/metrics` gives the figures as text that monitoring systems read.
 
 ## How it works
 
@@ -189,7 +189,7 @@ Every finding also carries `evidence`, one entry per reason: where in the name i
 | `/latest.json` | the 25 most recent certificates, oldest first |
 | `/example.json` | the most recent certificate in full |
 | `/stats` | engine, log and client figures |
-| `/metrics` | the same figures and the watchlist's counts, in the Prometheus text format |
+| `/metrics` | the same figures and the watchlist's counts as text that monitoring systems read, one metric to a line with its `HELP` and `TYPE` |
 | `/healthz` | liveness for load balancers |
 | `/api/...` | the interface's API, below |
 
@@ -288,7 +288,7 @@ An alert is an automatic estimate: a name in it is not proof that anyone did any
 
 Tayyar is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). A change in the log format or a newly found look-alike letter goes into the tool and its tests, and that shows which explanation and which table in the book need updating. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). A change in the log format or a newly found look-alike letter goes into the tool and its tests, and from there into what the book says about certificate transparency and lookalike domains. It adds:
 
 - The path of a certificate step by step, from the signed tree head in the log to the analyst’s alert (chapter 7, Cryptography and Trust Infrastructure)
 - A table of the letters the eye confuses in domain names, Arabic ones included (chapter 19, Security Operations, Threat Intelligence and Incident Response)
@@ -310,7 +310,7 @@ The [About page](https://tayyar.3li.info/about/en/) shows where each of these la
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-أي تغيير في مواصفة السجلات أو حرف مقلد جديد يدخل الأداة واختباراتها، فيعرف منه أي شرح وأي جدول في الكتاب يحتاج إلى تحديث.
+يضاف إلى الأداة واختباراتها كل حرف مقلد جديد وكل تغيير في مواصفة السجلات، ثم يأتي ذلك في كلام الكتاب عن شفافية الشهادات وتقليد الأسماء.
 
 - طريق الشهادة خطوة بخطوة من رأس الشجرة الموقع في السجل إلى تنبيه المحلل (الفصل 5، التشفير)
 - جدول الحروف التي تلتبس على العين في أسماء النطاقات، ومنها حروف عربية (الفصل 7، أمن الشبكات)

@@ -1,6 +1,6 @@
-// Figures in the Prometheus text format, so Tayyar can be watched like any
-// other service: what it streams, how each log is doing, and what the
-// watchlist finds.
+// Figures as text that monitoring systems read, one metric to a line with its
+// HELP and TYPE, so Tayyar can be watched like any other service: what it
+// streams, how each log is doing, and what the watchlist finds.
 
 import { VERSION } from './version.js';
 import { shortLogName } from '../web/names.js';

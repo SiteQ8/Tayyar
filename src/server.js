@@ -8,7 +8,7 @@
 //   GET        /latest.json    the 25 most recent certificates, oldest first
 //   GET        /example.json   the most recent certificate, in full
 //   GET        /stats          engine, log and client statistics
-//   GET        /metrics        figures in the Prometheus text format
+//   GET        /metrics        figures as text for monitoring systems
 //   GET        /healthz        liveness for load balancers
 //   *          /api/...        the interface's API (see api.js)
 //   GET        /              the interface

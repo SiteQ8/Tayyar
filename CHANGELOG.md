@@ -29,7 +29,7 @@
 - The real domain written with hyphens for dots, as in `example-com-login`, counts as the real domain written inside a name.
 - A name marked as a false positive stays quiet for that watchlist entry from then on.
 - Keys for triage in the alerts view: `j` and `k` move, Enter opens, `a`, `r` and `f` set the status, `/` searches.
-- `/metrics` serves figures in the Prometheus text format.
+- `/metrics` serves figures as text that monitoring systems read.
 
 ## 0.2.2 (25 September 2026)
 
