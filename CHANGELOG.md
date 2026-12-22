@@ -8,6 +8,7 @@
 - The pictures are taken again from a run against practice logs, with made up names only.
 - A brand's word that stands only in the ending of a name no longer raises an alert. A brand called Shop used to be told about every name under `.shop`.
 - Once every alert has been handled, the list says that nothing is new. It used to say that there were no alerts yet and to ask for a brand.
+- A view opens at its top, and where you left it when you come back. On a phone, going from the stream to the alerts used to land at the foot of the page.
 
 ## 0.4.0 (6 November 2026)
 

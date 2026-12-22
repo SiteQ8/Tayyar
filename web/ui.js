@@ -50,6 +50,17 @@ function leave(node, duration, instant = false) {
   else node.leaving = setTimeout(() => { if (node.dataset.state === 'closed') node.hidden = true; }, duration);
 }
 
+// Where each view was left. A view opens at its top the first time and at that
+// place after that, or a reader who was far down the stream would land at the
+// foot of the alerts.
+export function keepPlaces(win = window) {
+  const places = new Map();
+  return {
+    leave: (view) => { places.set(view, win.scrollY); },
+    enter: (view) => { win.scrollTo({ top: places.get(view) || 0, behavior: 'instant' }); },
+  };
+}
+
 const fromKeyboard = () => document.documentElement.dataset.input === 'keyboard';
 
 // A domain in left-to-right order, with its Unicode form when it differs. The

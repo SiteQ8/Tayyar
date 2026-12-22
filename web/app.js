@@ -2,7 +2,7 @@
 // connections, and the alerts badge.
 
 import { LANGS } from './i18n.js';
-import { ui, t, p, $, el, toast, initDrawer, closeDrawer, formatNumber, reducedMotion, token, ms } from './ui.js';
+import { ui, t, p, $, el, toast, initDrawer, closeDrawer, keepPlaces, formatNumber, reducedMotion, token, ms } from './ui.js';
 import { api } from './api.js';
 import * as live from './views/live.js';
 import * as alerts from './views/alerts.js';
@@ -11,6 +11,7 @@ import * as search from './views/search.js';
 import * as logs from './views/logs.js';
 
 const VIEWS = { live, alerts, watchlist, search, logs };
+const places = keepPlaces();
 
 const app = {
   overview: null,
@@ -156,6 +157,9 @@ function route() {
   const wanted = (location.hash || '#live').slice(1);
   const view = VIEWS[wanted] ? wanted : 'live';
   const main = $('main');
+  const from = app.current;
+  // Noted before anything is hidden, because a shorter page moves by itself.
+  if (from && from !== view) places.leave(from);
   for (const [name, mod] of Object.entries(VIEWS)) {
     const on = name === view;
     const section = $(`view-${name}`);
@@ -171,6 +175,7 @@ function route() {
     else a.removeAttribute('aria-current');
   }
   app.current = view;
+  if (from && from !== view) places.enter(view);
   closeDrawer();
   setTitle();
 }
