@@ -726,8 +726,7 @@
       });
     }
 
-    // The drawing moves for a few seconds when it comes on screen, then rests. The odd letter
-    // of the pair is marked at the same moment.
+    // The odd letter of the pair is marked when it comes on screen.
     if ('IntersectionObserver' in global && !calm) {
       var once = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
@@ -736,7 +735,7 @@
           once.unobserve(entry.target);
         });
       }, { threshold: 0.2 });
-      Array.prototype.forEach.call(doc.querySelectorAll('#flow, .pair-odd'), function (node) { once.observe(node); });
+      Array.prototype.forEach.call(doc.querySelectorAll('.pair-odd'), function (node) { once.observe(node); });
     }
 
     // The row of screens follows a mouse dragged across it, as it already follows a finger,

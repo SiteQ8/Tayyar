@@ -4,7 +4,9 @@
 
 - The Arabic of the interface, the site and the README is written again in plainer words, without vowel marks. An alert is now new, acknowledged, closed or false (جديد، قيد المتابعة، مغلق، تنبيه كاذب), and a precertificate is شهادة تمهيدية.
 - A character that adds no letter, such as the tatweel, is explained as dropped before comparing. The interface used to say that it reads as nothing.
-- The site is shorter and opens with a notice on the first visit. It has a tour and an About page in both languages.
+- The site is shorter and opens with a notice on the first visit, and it has a tour.
+- A page explains Tayyar with one run drawn to scale, from the entries it read to the alerts it raised, and with the points of one name under the letters that earned them. A ten second film of the interface at work opens the page and the README.
+- The interface and the site have quieter colours: graphite, petrol, brass and orange. A look-alike letter now stands in a thin frame instead of on a coloured block, and Tayyar has a new sign.
 - The pictures are taken again from a run against practice logs, with made up names only.
 - A brand's word that stands only in the ending of a name no longer raises an alert. A brand called Shop used to be told about every name under `.shop`.
 - Once every alert has been handled, the list says that nothing is new. It used to say that there were no alerts yet and to ask for a brand.

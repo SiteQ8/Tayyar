@@ -1,5 +1,5 @@
 /* Tayyar interface.
-   Amber marks a precertificate, sea green an issued certificate, coral a
+   Brass marks a precertificate, petrol an issued certificate, orange a
    match or a high severity alert. Severity is also carried by words and
    position, never by colour alone.
    Every size, space, radius, colour, layer and timing below comes from the
@@ -22,36 +22,33 @@
   color-scheme: dark;
 
   /* Ground and ink */
-  --bg: #0f1822;
-  --surface: #16222e;
-  --raise: #1c2a38;
-  --rule: #25374a;
-  --line: #34495e;
-  --text: #e3eaf0;
-  --muted: #8a9cac;
-  --knob: #f4f7f9;
+  --bg: #1d2126;
+  --surface: #272c32;
+  --raise: #30363d;
+  --rule: #3a4249;
+  --line: #56606a;
+  --text: #f0f2f4;
+  --muted: #b1b9c1;
+  --knob: #f0f2f4;
 
   /* Meanings */
-  --pre: #e6b04c;
-  --crt: #56c8b8;
-  --hit: #ff7c6a;
+  --pre: #dcb665;
+  --crt: #6cc0ce;
+  --hit: #f0914a;
   --high: var(--hit);
   --medium: var(--pre);
   --low: var(--muted);
-  --on-accent: #0f1822;
+  --on-accent: #15181c;
   --focus: var(--crt);
 
   /* Tints mixed from the meanings */
   --tint-faint: 6%;
   --tint-weak: 10%;
-  --tint-mid: 22%;
   --tint-strong: 45%;
   --hit-tint: color-mix(in srgb, var(--hit) var(--tint-faint), transparent);
-  --odd-tint: color-mix(in srgb, var(--hit) var(--tint-mid), transparent);
-  --odd-swatch: color-mix(in srgb, var(--hit) var(--tint-strong), transparent);
   --selection: color-mix(in srgb, var(--crt) var(--tint-strong), transparent);
   --primary-hover: color-mix(in srgb, var(--crt), var(--text) var(--tint-weak));
-  --scrim: rgb(5 9 14 / 0.62);
+  --scrim: rgb(10 12 14 / 0.62);
   --float-shadow: 0 var(--sp-2) var(--sp-6) rgb(0 0 0 / 0.36);
 
   /* Type: one family for both languages, a monospace for identifiers */
@@ -94,9 +91,6 @@
   --stroke: 2px;
   --chart-line: 1.5px;
   --icon-stroke: 1.75;
-  --logo-wave: 2.4;
-  --logo-ring: 2;
-  --logo-echo: 0.55;
   --control: 2.25rem;
   --control-sm: 1.75rem;
   --bar-h: 3.5rem;
@@ -181,20 +175,22 @@ html[dir="rtl"] {
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
-    --bg: #f4f6f8;
+    --bg: #f2f5f7;
     --surface: #ffffff;
-    --raise: #eef2f5;
-    --rule: #d7dfe6;
-    --line: #b9c5d0;
-    --text: #13212e;
-    --muted: #56687a;
+    --raise: #e8edf0;
+    --rule: #d7dde3;
+    --line: #b0bac3;
+    --text: #10161c;
+    --muted: #47535f;
     --knob: #ffffff;
-    --pre: #8f5c00;
-    --crt: #087266;
-    --hit: #c42d3f;
+    --pre: #80580d;
+    --crt: #0b6170;
+    --hit: #ab480a;
+    /* On a light ground an orange tint turns to pink, so a match is lifted with grey */
+    --hit-tint: color-mix(in srgb, var(--text) var(--tint-faint), transparent);
     --on-accent: #ffffff;
-    --scrim: rgb(19 33 46 / 0.32);
-    --float-shadow: 0 var(--sp-2) var(--sp-6) rgb(19 33 46 / 0.18);
+    --scrim: rgb(16 22 28 / 0.32);
+    --float-shadow: 0 var(--sp-2) var(--sp-6) rgb(16 22 28 / 0.18);
   }
 }
 
@@ -259,10 +255,6 @@ kbd { font-family: var(--font-mono); font-size: var(--fs-1); color: var(--text);
 }
 .brand { display: flex; align-items: center; gap: var(--sp-2); color: var(--text); text-decoration: none; font-size: var(--fs-5); font-weight: var(--fw-bold); line-height: var(--lh-tight); }
 .logo { width: var(--logo); height: var(--logo); flex: none; }
-.logo rect { fill: var(--surface); stroke: var(--rule); }
-.logo path { fill: none; stroke: var(--crt); stroke-width: var(--logo-wave); stroke-linecap: round; }
-.logo .w2 { opacity: var(--logo-echo); }
-.logo circle { fill: none; stroke: var(--pre); stroke-width: var(--logo-ring); }
 .tabs { display: flex; align-items: stretch; gap: var(--sp-1); height: 100%; }
 .tabs a {
   position: relative;
@@ -670,11 +662,11 @@ html[dir="rtl"] .row .issuer, html[dir="rtl"] .row .log { text-align: right; }
 .panel .ribbon { background: var(--bg); }
 .ev-brand { color: var(--crt); text-decoration: underline; text-decoration-thickness: var(--stroke); text-underline-offset: var(--sp-1); }
 .ev-lure { color: var(--pre); text-decoration: underline dotted; text-decoration-thickness: var(--stroke); text-underline-offset: var(--sp-1); }
-.ev-odd { color: var(--hit); background: var(--odd-tint); border-radius: var(--r-1); }
+.ev-odd { color: var(--hit); box-shadow: 0 0 0 var(--hairline) var(--hit); }
 .ev-legend { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); margin: 0 0 var(--sp-3); color: var(--muted); font-size: var(--fs-1); }
 .ev-legend span::before { content: ""; display: inline-block; width: var(--sp-4); height: var(--sp-2); margin-inline-end: var(--sp-1); vertical-align: middle; border-radius: var(--r-1); }
 .ev-legend .l-brand::before { border-bottom: var(--stroke) solid var(--crt); }
-.ev-legend .l-odd::before { background: var(--odd-swatch); }
+.ev-legend .l-odd::before { box-shadow: inset 0 0 0 var(--hairline) var(--hit); }
 .ev-legend .l-lure::before { border-bottom: var(--stroke) dotted var(--pre); }
 .why { list-style: none; margin: 0; padding: 0; }
 .why li { padding: var(--sp-3) 0; }

@@ -4,25 +4,34 @@ Tayyar means a current. The interface is dark by default because it stays on scr
 
 ## Colour
 
-Three colours carry a meaning in the interface, and none of them is used for anything else.
+The ground is graphite, and white on a light screen. Three colours carry a meaning in the interface, and none of them is used for anything else.
 
 | Colour | Dark | Light | Meaning |
 |---|---|---|---|
-| Sea green | `#56c8b8` | `#087266` | an issued certificate, the brand's letters in a name, the current tab, the main button of a form |
-| Amber | `#e6b04c` | `#8f5c00` | a precertificate, medium severity, lure words |
-| Coral | `#ff7c6a` | `#c42d3f` | a match, high severity, a look-alike letter, an error |
+| Petrol | `#6cc0ce` | `#0b6170` | an issued certificate, the brand's letters in a name, the current tab, the main button of a form |
+| Brass | `#dcb665` | `#80580d` | a precertificate, medium severity, lure words |
+| Orange | `#f0914a` | `#ab480a` | a match, high severity, a look-alike letter, an error |
 
 A colour never stands alone. A ring marks a precertificate and a dot an issued certificate, every score has its severity in words, and a matched name is underlined.
 
+The site is white with the same three colours. Its first screen and its foot stand on a deep petrol, and what the interface draws stands on graphite, as it does in the interface.
+
 ## The name
 
-The one thing only Tayyar draws is the name with its evidence on it: the brand's letters underlined, the look-alike letter tinted, the lure words dotted. The site and the interface draw it the same way, always left to right, as an address bar shows it.
+The one thing only Tayyar draws is the name with its evidence on it: the brand's letters underlined, the look-alike letter in a thin frame, the lure words dotted. The site, the page about it and the interface draw it the same way, always left to right, as an address bar shows it.
 
 ## Type
 
 - Readex Pro sets both languages in the interface. Its digits come from `readex-pro-figures.woff2`, where they share one width, so figures do not move as they count.
 - Domain names, patterns and fingerprints are set in the monospace face of the system, where `rn` and `m` are easy to tell apart.
 - On the site, Geologica sets the headings and the Latin, Cyrillic and Greek letters, because a look-alike letter has to be drawn in the same design as the letter it imitates.
+- The page about Tayyar is set in Noto Kufi Arabic and Instrument Sans, with JetBrains Mono for names and logs.
+
+## The drawing of a run
+
+The site and the page about it show one run as a drawing to scale: what each log gave, how much of it was a copy, what was left to compare, and the alerts. The areas follow the figures, except the line of the alerts, which would be too thin to see. On a phone the drawing turns and the figures become widths. The run was made on 12 invented logs, and the figures are the ones the Logs screen showed at the end of it.
+
+The page about it is in `docs/about/`. What its names score, and which of their letters are marked, comes from `src/detect.js`.
 
 ## Layout
 

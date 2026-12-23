@@ -13,26 +13,31 @@
 
 /* ---------- Tokens. Every value below comes from here. ---------- */
 :root {
-  /* Colour: Tayyar's own inks on a cool limestone paper. Contrast on paper:
-     ink 15.3, ink-2 6.8, sea 6.3, coral 5.6, amber 5.2; paper on sea 6.3. */
-  --paper: #edeee9;
-  --paper-2: #e1e3dc;
-  --ink: #0f1822;
-  --ink-2: #465260;
-  --sea: #0b6157;
-  --sea-deep: #08493f;
-  --sea-ink-2: #bfe3dc;
-  --coral: #b42318;
-  --amber: #8a5800;
-  /* The interface's own colours, for what is drawn on its night ground. */
-  --night: #0f1822;
-  --night-2: #16222e;
-  --night-3: #25374a;
-  --night-ink: #e3eaf0;
-  --night-ink-2: #8fa1b1;
-  --sea-light: #56c8b8;
-  --coral-light: #ff7c6a;
-  --amber-light: #e6b04c;
+  /* Colour: a white and a light grey, a graphite for what the interface draws, a deep petrol
+     for the first screen and the foot. Contrast on paper: ink 17.4, ink-2 7.5, sea 6.7,
+     orange 5.8, brass 5.9; paper on deep petrol 14.6. */
+  --paper: #ffffff;
+  --paper-2: #f2f5f7;
+  --paper-3: #e4e9ed;
+  --rule: #d7dde3;
+  --ink: #10161c;
+  --ink-2: #47535f;
+  --sea: #0b6170;
+  --sea-ground: #062c35;
+  --sea-deep: #0c3a45;
+  --sea-ink-2: #a6c0c5;
+  --sea-pale: #d3e2e6;
+  --orange: #ab480a;
+  --brass: #80580d;
+  /* The interface's own colours, for what is drawn on its dark ground. */
+  --night: #1d2126;
+  --night-2: #272c32;
+  --night-3: #3a4249;
+  --night-ink: #f0f2f4;
+  --night-ink-2: #b1b9c1;
+  --sea-light: #6cc0ce;
+  --orange-light: #f0914a;
+  --brass-light: #dcb665;
 
   /* Type: five steps, far apart. */
   --font-text: "Readex Pro", "Geologica", system-ui, sans-serif;
@@ -40,14 +45,14 @@
   --font-code: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
   --step-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
   --step-body: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
-  --step-lead: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
-  --step-head: clamp(1.75rem, 1.3rem + 1.6vw, 3rem);
+  --step-lead: clamp(1.1875rem, 1.1rem + 0.35vw, 1.4375rem);
+  --step-head: clamp(1.625rem, 1.3rem + 1vw, 2.375rem);
   /* The display step is set per script: Arabic is compact sideways, so it can be set larger
      and still keep the headline to two lines in seven columns. */
-  --step-display: clamp(2.25rem, 1rem + 3.9vw, 5rem);
+  --step-display: clamp(2.125rem, 1rem + 3vw, 3.875rem);
   --weight-text: 400;
   --weight-strong: 600;
-  --weight-display: 800;
+  --weight-display: 600;
   --leading-text: 1.6;
   --leading-tight: 1.2;
   /* A lead paragraph runs several lines at the lead step, so it sits between the two. */
@@ -94,11 +99,10 @@
   /* Tayyar's evidence marks, drawn in proportion to the letters they mark. */
   --mark-line: max(2px, 0.07em);
   --mark-offset: 0.18em;
-  --mark-fill: 22%;
-  --mark-swatch: 45%;
-  --pale: 32%;
-  /* One square of the pipeline drawing and its gap, in the drawing's units. */
-  --flow-pitch: 14px;
+  --mark-frame: max(1px, 0.026em);
+  /* The drawing of a run: how tall all that was read stands, and the least that the alerts are drawn at. */
+  --run-h: 27rem;
+  --run-least: 3px;
 
   /* Motion. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -108,7 +112,6 @@
   --t-ui: 240ms;
   --t-mark: 600ms;
   --t-open: 1000ms;
-  --t-flow: 1200ms;
   --stagger: 70ms;
   /* A pressed control gives a little under the finger. */
   --press-scale: 0.97;
@@ -117,7 +120,7 @@
 }
 /* Arabic is never letter-spaced, and its tall letters need more air. */
 html[lang="ar"] {
-  --step-display: clamp(2.75rem, 1rem + 5.2vw, 6rem);
+  --step-display: clamp(2.375rem, 1rem + 3.6vw, 4.25rem);
   --leading-text: 1.85;
   --leading-tight: 1.45;
   --leading-lead: 1.65;
@@ -128,10 +131,10 @@ html[lang="ar"] {
 
 /* ---------- Grounds. A section takes one, and its inks follow. ---------- */
 .g-paper, .g-paper-2, .g-sea, .g-night { background-color: var(--bg); color: var(--fg); }
-.g-paper { --bg: var(--paper); --bg-2: var(--paper-2); --fg: var(--ink); --fg-2: var(--ink-2); --m-brand: var(--sea); --m-odd: var(--coral); --m-lure: var(--amber); --focus: var(--sea); }
-.g-paper-2 { --bg: var(--paper-2); --bg-2: var(--paper); --fg: var(--ink); --fg-2: var(--ink-2); --m-brand: var(--sea); --m-odd: var(--coral); --m-lure: var(--amber); --focus: var(--sea); }
-.g-sea { --bg: var(--sea); --bg-2: var(--sea-deep); --fg: var(--paper); --fg-2: var(--sea-ink-2); --m-brand: var(--paper); --m-odd: var(--coral-light); --m-lure: var(--amber-light); --focus: var(--paper); }
-.g-night { --bg: var(--night); --bg-2: var(--night-2); --fg: var(--night-ink); --fg-2: var(--night-ink-2); --m-brand: var(--sea-light); --m-odd: var(--coral-light); --m-lure: var(--amber-light); --focus: var(--sea-light); }
+.g-paper { --bg: var(--paper); --bg-2: var(--paper-2); --fg: var(--ink); --fg-2: var(--ink-2); --m-brand: var(--sea); --m-odd: var(--orange); --m-lure: var(--brass); --focus: var(--sea); }
+.g-paper-2 { --bg: var(--paper-2); --bg-2: var(--paper); --fg: var(--ink); --fg-2: var(--ink-2); --m-brand: var(--sea); --m-odd: var(--orange); --m-lure: var(--brass); --focus: var(--sea); }
+.g-sea { --bg: var(--sea-ground); --bg-2: var(--sea-deep); --fg: var(--paper); --fg-2: var(--sea-ink-2); --m-brand: var(--sea-light); --m-odd: var(--orange-light); --m-lure: var(--brass-light); --focus: var(--sea-light); }
+.g-night { --bg: var(--night); --bg-2: var(--night-2); --fg: var(--night-ink); --fg-2: var(--night-ink-2); --m-brand: var(--sea-light); --m-odd: var(--orange-light); --m-lure: var(--brass-light); --focus: var(--sea-light); }
 
 /* ---------- Base ---------- */
 html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
@@ -175,11 +178,11 @@ bdi { unicode-bidi: isolate; }
 .is-copied .is-ready { display: none; }
 .is-copied .is-done { display: inline; }
 
-/* Tayyar's evidence, drawn on a name: the brand's letters underlined in sea
-   green, a look-alike letter on a coral block, a lure word dotted in amber. */
+/* Tayyar's evidence, drawn on a name: the brand's letters underlined in
+   petrol, a look-alike letter in an orange frame, a lure word dotted in brass. */
 .ev-brand { color: var(--m-brand); text-decoration-line: underline; text-decoration-style: solid; text-decoration-color: var(--m-brand); text-decoration-thickness: var(--mark-line); text-underline-offset: var(--mark-offset); text-decoration-skip-ink: none; }
 .ev-lure { color: var(--m-lure); text-decoration-line: underline; text-decoration-style: dotted; text-decoration-color: var(--m-lure); text-decoration-thickness: var(--mark-line); text-underline-offset: var(--mark-offset); text-decoration-skip-ink: none; }
-.ev-odd { color: var(--m-odd); background-color: color-mix(in srgb, var(--m-odd) var(--mark-fill), transparent); }
+.ev-odd { color: var(--m-odd); box-shadow: 0 0 0 var(--mark-frame) var(--m-odd); }
 .name { font-family: var(--font-display); font-weight: var(--weight-strong); overflow-wrap: anywhere; unicode-bidi: isolate; }
 
 /* ---------- Buttons: square, flat, one fill. ---------- */
@@ -197,10 +200,6 @@ bdi { unicode-bidi: isolate; }
 .bar { display: flex; align-items: center; gap: var(--s5); padding-block: var(--s4); }
 .wordmark { margin-inline-end: auto; display: inline-flex; align-items: center; gap: var(--s3); color: var(--fg); text-decoration: none; font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--step-lead); line-height: var(--leading-solid); }
 .mark { inline-size: var(--s6); block-size: var(--s6); flex: none; }
-.mark rect { fill: var(--night); }
-/* The mark is the favicon's drawing; its strokes and the second wave's tone live in the drawing itself. */
-.mark path { fill: none; stroke: var(--sea-light); stroke-linecap: round; }
-.mark circle { fill: none; stroke: var(--amber-light); }
 .bar-links { display: flex; gap: var(--s5); margin: 0; padding: 0; list-style: none; }
 .bar-links a, .bar-out { color: var(--fg); text-decoration-color: transparent; }
 button.bar-out { min-block-size: var(--s7); padding: 0; font: inherit; background: transparent; border: 0; cursor: pointer; text-decoration-line: underline; text-decoration-thickness: var(--link-line); text-underline-offset: var(--link-offset); }
@@ -238,8 +237,8 @@ button.bar-out { min-block-size: var(--s7); padding: 0; font: inherit; backgroun
 [data-ui] .slip-name { font-family: var(--font-display); font-weight: var(--weight-strong); font-size: clamp(var(--step-lead), calc(100cqi / var(--name-ems)), var(--step-head)); line-height: var(--leading-tight); overflow-wrap: anywhere; }
 [data-ui] .slip-verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3); }
 [data-ui] .score { font-family: var(--font-display); font-size: var(--step-head); font-weight: var(--weight-display); line-height: var(--leading-solid); font-variant-numeric: tabular-nums; }
-[data-ui] .sev-high .score { color: var(--coral-light); }
-[data-ui] .sev-medium .score { color: var(--amber-light); }
+[data-ui] .sev-high .score { color: var(--orange-light); }
+[data-ui] .sev-medium .score { color: var(--brass-light); }
 [data-ui] .sev { font-weight: var(--weight-strong); }
 [data-ui] .like { color: var(--fg-2); }
 [data-ui] .slip-why { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; font-size: var(--step-small); }
@@ -249,7 +248,7 @@ button.bar-out { min-block-size: var(--s7); padding: 0; font: inherit; backgroun
 [data-ui] .slip-legend { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font-size: var(--step-small); color: var(--fg-2); }
 [data-ui] .slip-legend > span::before { content: ""; display: inline-block; inline-size: var(--s4); block-size: var(--s3); margin-inline-end: var(--s2); vertical-align: middle; }
 [data-ui] .l-brand::before { border-block-end: var(--mark-line) solid var(--m-brand); }
-[data-ui] .l-odd::before { background: color-mix(in srgb, var(--m-odd) var(--mark-swatch), transparent); }
+[data-ui] .l-odd::before { box-shadow: inset 0 0 0 var(--rule-ui) var(--m-odd); }
 [data-ui] .l-lure::before { border-block-end: var(--mark-line) dotted var(--m-lure); }
 [data-ui] .slip-none { color: var(--fg-2); }
 [data-ui] .slip-try { display: grid; gap: var(--s2); }
@@ -279,16 +278,15 @@ button.bar-out { min-block-size: var(--s7); padding: 0; font: inherit; backgroun
 .pair-word { --advance: 4.3; font-family: var(--font-display); font-size: calc(100cqi / var(--advance)); font-weight: var(--weight-display); line-height: var(--leading-solid); letter-spacing: var(--track-latin); white-space: nowrap; direction: ltr; text-align: left; }
 .pair-statement { max-inline-size: var(--measure); margin-block-start: var(--s6); }
 .set { display: grid; gap: var(--s6); margin-block-start: var(--section); }
-/* Cells sit further from each other than lines sit inside a cell, so every label belongs to its own glyph. */
-.glyphs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s5) var(--s2); margin: 0; padding: 0; list-style: none; }
-.glyph { display: grid; align-content: start; gap: var(--s2); padding: var(--s5); background: var(--bg-2); }
-.glyph p { font-size: var(--step-small); }
-.glyph p + p { margin: 0; }
-.glyph .glyph-char { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); font-family: var(--font-display); font-size: var(--step-head); font-weight: var(--weight-display); line-height: var(--leading-display); }
-.glyph .glyph-char .u-code { font-family: var(--font-text); font-size: var(--step-small); font-weight: var(--weight-text); }
-.glyph .glyph-as { color: var(--fg-2); }
-.glyph .glyph-name { font-weight: var(--weight-strong); }
-.glyph .u-code { color: var(--fg-2); }
+/* One letter on a line: the letter, its name, what it counts as, its code point. */
+.glyphs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s8); margin: 0; padding: 0; list-style: none; border-block-start: var(--rule-ui) solid var(--fg); }
+.glyph { display: grid; grid-template-columns: var(--s8) minmax(0, 1fr) minmax(0, 0.7fr) minmax(7.75rem, auto); align-items: baseline; column-gap: var(--s4); padding-block: var(--s3); border-block-end: var(--rule-ui) solid var(--rule); }
+.glyph p { margin: 0; }
+.glyph .glyph-char { display: contents; }
+.glyph .glyph-char > span { grid-column: 1; font-family: var(--font-display); font-size: var(--step-lead); font-weight: var(--weight-strong); line-height: var(--leading-tight); }
+.glyph .glyph-name { grid-column: 2; grid-row: 1; }
+.glyph .glyph-as { grid-column: 3; grid-row: 1; color: var(--fg-2); }
+.glyph .u-code { grid-column: 4; grid-row: 1; font-family: var(--font-code); font-size: var(--step-small); color: var(--fg-2); }
 .lures { display: grid; gap: var(--s4); margin-block-start: var(--s8); }
 .lures > p:not(.lure-list) { max-inline-size: var(--measure); }
 .lure-list { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); font-family: var(--font-display); font-size: var(--step-body); }
@@ -319,18 +317,43 @@ html[dir="rtl"] .lure-list[dir="ltr"], html[dir="ltr"] .lure-list[dir="rtl"] { j
 .how .head-row { align-items: start; }
 .how .head-row > div { grid-column: 1 / span 5; display: grid; gap: var(--s5); }
 .how .head-row > .lede { grid-column: 7 / -1; max-inline-size: var(--measure-narrow); }
-.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: var(--s9) 0 0; padding: 0; list-style: none; }
-.flow li { display: grid; align-content: start; gap: var(--s3); }
-.flow h3 { padding-inline-end: var(--gutter); font-size: var(--step-lead); letter-spacing: 0; }
-.flow p { padding-inline-end: var(--gutter); max-inline-size: var(--measure-narrow); }
-.flow-art { display: block; inline-size: 100%; block-size: auto; overflow: hidden; margin-block-end: var(--s4); }
-html[dir="rtl"] .flow-art { transform: scaleX(-1); }
-.q-crt { fill: var(--sea); }
-.q-pre { fill: var(--amber-light); }
-.q-crt.pale { fill: color-mix(in srgb, var(--sea) var(--pale), var(--bg)); }
-.q-pre.pale { fill: color-mix(in srgb, var(--amber-light) var(--pale), var(--bg)); }
-.q-ok { fill: var(--ink-2); }
-.q-hit { fill: var(--coral); }
+/* A run to scale: what each log gave, what of it was a copy, what is left to compare, and what raised an alert.
+   Every part takes its share of the height by the figure it stands for (--n). On a phone the drawing turns and the shares are widths. */
+.run { display: grid; grid-template-columns: 1.15fr 1fr 1fr 0.8fr; grid-template-rows: var(--run-h) auto; margin: var(--s7) 0 0; padding-block-start: calc(1.15 * var(--step-head) + 1.5 * var(--step-small) + var(--s3)); }
+.run-part { display: flex; flex-direction: column; min-inline-size: 0; }
+.run-say { margin: 0; font-size: var(--step-small); line-height: 1.5; }
+.run-say b { display: block; font-family: var(--font-display); font-size: var(--step-head); font-weight: var(--weight-display); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.run-read { position: relative; }
+.run-read .run-say { position: absolute; inset-block-end: calc(100% + var(--s3)); inset-inline-start: 0; }
+.run-logs { flex: 1; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; font-family: var(--font-code); font-size: 0.8125rem; line-height: 1; }
+.run-logs li { flex: var(--n) 0 0; display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-block-size: 0; padding-inline: var(--s3); background: var(--paper-3); box-shadow: inset 0 1px 0 var(--bg); }
+.run-logs li:nth-child(1) { --n: 1059; }
+.run-logs li:nth-child(2) { --n: 1057; }
+.run-logs li:nth-child(3) { --n: 869; }
+.run-logs li:nth-child(4) { --n: 868; }
+.run-logs li:nth-child(5) { --n: 866; }
+.run-logs li:nth-child(6) { --n: 617; }
+.run-logs li:nth-child(7) { --n: 616; }
+.run-logs li:nth-child(8) { --n: 437; }
+.run-logs li:nth-child(9) { --n: 436; }
+.run-logs li:nth-child(10) { --n: 373; }
+.run-logs li:nth-child(11) { --n: 373; }
+.run-logs li:nth-child(12) { --n: 372; }
+.run-kept { flex: 3355 0 0; min-block-size: 0; padding: var(--s4); background: var(--sea); color: var(--paper); }
+.run-copies { flex: 4588 0 0; min-block-size: 0; padding: var(--s4); border: var(--rule-ui) dashed var(--fg-2); border-block-start: 0; border-inline-start: 0; color: var(--fg-2); }
+/* What is left narrows down to the line of the alerts. */
+.run-names { position: relative; block-size: 42.24%; padding: var(--s4); }
+.run-names::before { content: ""; position: absolute; inset: 0; background: var(--sea-pale); clip-path: polygon(0 0, 100% 0, 100% var(--run-least), 0 100%); }
+html[dir="rtl"] .run-names::before { clip-path: polygon(100% 0, 0 0, 0 var(--run-least), 100% 100%); }
+.run-names .run-say { position: relative; }
+.run-alerts { border-block-start: var(--run-least) solid var(--orange); padding-block-start: var(--s3); padding-inline-start: var(--s4); }
+.run-alerts b { color: var(--orange); }
+.run figcaption { grid-column: 1 / -1; margin-block-start: var(--s4); }
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5) var(--s7); margin: var(--s7) 0 0; padding: 0; list-style: none; }
+.flow li { display: grid; align-content: start; gap: var(--s2); padding-block-start: var(--s3); border-block-start: var(--rule-ui) solid var(--rule); }
+.flow h3 { font-size: var(--step-lead); letter-spacing: 0; }
+.flow p { max-inline-size: var(--measure-narrow); }
+.run-note { margin-block-start: var(--s4); }
 
 /* ---------- After the alert ---------- */
 .after .grid { row-gap: var(--s6); }
@@ -346,9 +369,9 @@ html[dir="rtl"] .flow-art { transform: scaleX(-1); }
 .shots.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
 .shot { display: table; flex: none; margin: 0; scroll-snap-align: start; }
 .shot img { block-size: var(--shot-h); inline-size: auto; max-inline-size: none; background: var(--bg-2); }
-.shot figcaption { display: table-caption; caption-side: bottom; padding: var(--s3) var(--s4) var(--s4); background: var(--sea); color: var(--paper); }
+.shot figcaption { display: table-caption; caption-side: bottom; padding: var(--s3) 0 var(--s4); }
 .shot figcaption b { display: block; font-family: var(--font-display); font-weight: var(--weight-strong); }
-.shot figcaption .cap { font-size: var(--step-small); }
+.shot figcaption .cap { font-size: var(--step-small); color: var(--fg-2); }
 
 /* ---------- Run it ---------- */
 .cmds { row-gap: var(--s5); }
@@ -391,7 +414,6 @@ html[dir="rtl"] .rows .path { text-align: right; }
   .hero-copy { padding-block-end: 0; }
   .hero .slip { grid-column: 1 / -1; grid-row: auto; }
   .head-row > :first-child, .head-row > :last-child, .how .head-row > div, .how .head-row > .lede { grid-column: 1 / -1; }
-  .glyphs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* The line-up reads as a list: each reason with its score on one line, what it means under
      them across the width, then the name it catches, never broken. */
   .lineup, .lineup tbody, .lineup tr, .lineup th, .lineup td { display: block; }
@@ -421,13 +443,24 @@ html[dir="rtl"] .rows .path { text-align: right; }
   [data-ui].slip { padding: var(--s5); }
   .pair { grid-template-columns: minmax(0, 1fr); margin-block-start: var(--s8); }
   .pair-half { padding-block: var(--s5); }
-  .glyphs { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s6); }
-  .glyph { padding: var(--s4); }
-  .flow { grid-template-columns: minmax(0, 1fr); row-gap: var(--s7); margin-block-start: var(--s8); }
-  /* Stacked, the ribbon keeps only itself and one pitch of air above and below: three rows of 10
-     at a pitch of 14 make 38 units, plus 2 times 14, out of the drawing's 308 by 160. */
-  .flow-reduce { aspect-ratio: 308 / 66; }
-  .flow h3, .flow p { padding-inline-end: 0; }
+  .glyphs { grid-template-columns: minmax(0, 1fr); }
+  .glyph { grid-template-columns: var(--s7) minmax(0, 1fr) auto; column-gap: var(--s3); }
+  .glyph .glyph-as { grid-column: 2; grid-row: 2; font-size: var(--step-small); }
+  .glyph .u-code { grid-column: 3; }
+  .flow { grid-template-columns: minmax(0, 1fr); }
+  .run { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; margin-block-start: var(--s6); padding-block-start: 0; }
+  .run-read .run-say { position: static; margin-block-end: var(--s3); }
+  .run-logs { flex: none; flex-direction: row; block-size: var(--s7); }
+  .run-logs li { padding: 0; box-shadow: inset 1px 0 0 var(--bg); }
+  .run-logs li span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .run-sort { flex-direction: row; }
+  .run-kept, .run-copies { padding: var(--s3); }
+  .run-copies { border-block-end: var(--rule-ui) dashed var(--fg-2); border-inline-end: var(--rule-ui) dashed var(--fg-2); }
+  .run-names { block-size: 9rem; padding: var(--s3) 0; }
+  .run-names::before { inline-size: 42.24%; clip-path: polygon(0 0, 100% 0, var(--run-least) 100%, 0 100%); }
+  html[dir="rtl"] .run-names::before { clip-path: polygon(0 0, 100% 0, 100% 100%, calc(100% - var(--run-least)) 100%); }
+  .run-names .run-say { margin-inline-start: calc(42.24% + var(--s3)); }
+  .run-alerts { border-block-start: 0; border-inline-start: var(--run-least) solid var(--orange); padding-block: var(--s5) 0; }
   .terms-list { grid-template-columns: minmax(0, 1fr); }
   /* On a phone the screens stack as plates, read with the thumb rather than swiped past. */
   .shots { display: grid; gap: var(--s7); overflow: visible; padding-block-end: 0; }
@@ -453,9 +486,6 @@ html[dir="rtl"] .rows .path { text-align: right; }
   .is-drawing .ev-odd { animation: mark-odd var(--t-mark) ease both; animation-delay: calc(3 * var(--stagger)); }
   .is-drawing .ev-lure { animation: mark-line var(--t-mark) ease both; animation-delay: calc(6 * var(--stagger)); }
   .pair-odd.is-in .ev-odd { animation: mark-odd var(--t-open) var(--ease-in-out) both; animation-delay: var(--t-ui); }
-  /* The ribbon of certificates runs for under five seconds when it comes on screen, then stops. */
-  .is-in .flow-stream { animation: stream var(--t-flow) linear 4; }
 }
 @keyframes mark-line { from { color: var(--fg); text-decoration-color: transparent; } }
-@keyframes mark-odd { from { color: var(--fg); background-color: transparent; } }
-@keyframes stream { to { transform: translateX(calc(-1 * var(--flow-pitch))); } }
+@keyframes mark-odd { from { color: var(--fg); box-shadow: 0 0 0 var(--mark-frame) transparent; } }

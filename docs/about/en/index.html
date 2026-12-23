@@ -1,82 +1,46 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<!-- head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>About Tayyar</title>
-<meta name="description" content="Tayyar runs on your own machine, reads the public Certificate Transparency logs and shows a security team each new domain that imitates its brands.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Tayyar | From the certificate logs to an alert about your name</title>
+<meta name="description" content="Reads certificates as they are issued and tells you which ones imitate your name.">
 <meta name="author" content="Ali AlEnezi">
 <link rel="canonical" href="https://tayyar.3li.info/about/en/">
-<link rel="alternate" hreflang="en" href="https://tayyar.3li.info/about/en/">
 <link rel="alternate" hreflang="ar" href="https://tayyar.3li.info/about/">
+<link rel="alternate" hreflang="en" href="https://tayyar.3li.info/about/en/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="About Tayyar">
-<meta property="og:description" content="Tayyar runs on your own machine, reads the public Certificate Transparency logs and shows a security team each new domain that imitates its brands.">
+<meta property="og:title" content="Tayyar | From the certificate logs to an alert about your name">
+<meta property="og:description" content="Reads certificates as they are issued and tells you which ones imitate your name.">
 <meta property="og:url" content="https://tayyar.3li.info/about/en/">
-<meta property="og:image" content="https://tayyar.3li.info/about/share.jpg">
+<meta property="og:image" content="https://tayyar.3li.info/about/share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d2126">
 <link rel="icon" type="image/svg+xml" href="../mark.svg">
-<link rel="stylesheet" href="../about.css">
+<link rel="stylesheet" href="../page.css">
+<script src="../film.js" defer></script>
+<script src="../copy.js" defer></script>
+<!-- /head -->
 </head>
-<body>
-<a class="skip" href="#main">Skip to the content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="../../"><img src="../mark.svg" width="44" height="44" alt=""><span>Tayyar</span></a>
-    <div class="ends">
-      <a class="lang" href="../" lang="ar" hreflang="ar">العربية</a>
-      <a class="open" href="../../">Open the tool</a>
-    </div>
-  </div>
-</header>
-<main id="main">
-  <section class="head">
-    <div class="wrap">
-      <div class="say">
-        <h1>About <span class="name">Tayyar</span></h1>
-        <p class="lead">Tayyar runs on your own machine, reads the public Certificate Transparency logs and shows a security team each new domain that imitates its brands.</p>
-        <p class="lead">Its information is used to update Ali AlEnezi’s textbook, Cybersecurity in the Gulf.</p>
-        <p class="actions"><a class="btn" href="https://cyberingulf.3li.info/">The book’s website</a> <a class="textlink" href="https://gulfcyber.3li.info/">His Arabic reference book</a></p>
-      </div>
-      <div class="stage">
-        <a class="screen" href="../../" tabindex="-1" aria-hidden="true"><img src="../shot-en.webp" width="1200" height="750" alt=""></a>
-        <a class="books" href="https://cyberingulf.3li.info/"><img src="../books-en.webp" width="800" height="674" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
-      </div>
-    </div>
-  </section>
-  <section class="who" aria-labelledby="author">
-    <div class="wrap">
-      <div class="who-head">
-        <img class="who-face" src="../author.webp" width="440" height="440" alt="Ali AlEnezi" loading="lazy">
-        <h2 id="author">Ali AlEnezi</h2>
-        <p>Senior security architect in Kuwait</p>
-        <p><a href="https://3li.info" rel="author" dir="ltr">3li.info</a></p>
-      </div>
-      <dl class="who-facts"><div><dt>Security architecture</dt><dd>Leads security architecture at one of the largest financial institutions in Kuwait.</dd></div><div><dt>Committees</dt><dd>Chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.</dd></div><div><dt>Board</dt><dd>A former board member of one of the largest information technology companies in Kuwait.</dd></div><div><dt>Education</dt><dd>Two master’s degrees from Kuwait University, in information technology and in library and information science.</dd></div><div><dt>Research</dt><dd><a href="https://www.researchgate.net/publication/384449388">Published papers on applying security controls in Kuwait.</a></dd></div><div><dt>Tools</dt><dd><a href="https://github.com/SiteQ8">Cybersecurity tools for the Arabian Gulf, with their code on GitHub.</a></dd></div></dl>
-    </div>
-  </section>
-  <section class="adds" aria-labelledby="adds">
-    <div class="wrap">
-      <div class="adds-head"><h2 id="adds">What the tool adds to the book</h2><p>A change in the log format or a newly found look-alike letter goes into the tool and its tests, and from there into what the book says about certificate transparency and lookalike domains.</p></div>
-      <div class="flow">
-      <p class="flow-h"><a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a></p>
-      <ul class="flow-adds"><li>The path of a certificate step by step, from the signed tree head in the log to the analyst’s alert</li><li>A table of the letters the eye confuses in domain names, Arabic ones included</li><li>An exercise in triage, taking alerts from new to resolved and noting why</li></ul>
-      <svg class="flow-lines" viewBox="0 0 100 23" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 3.83C48 3.83 52 6.5 100 6.5"/><path d="M0 11.50C48 11.50 52 18.5 100 18.5"/><path d="M0 19.17C48 19.17 52 18.5 100 18.5"/></svg>
-      <ol class="flow-toc n23"><li><span class="n">1</span> <span class="t">The Gulf as a Cyber Theatre</span></li><li><span class="n">2</span> <span class="t">Threat Actors and Landmark Incidents</span></li><li><span class="n">3</span> <span class="t">National Cybersecurity Governance</span></li><li><span class="n">4</span> <span class="t">Laws, Regulations, and Standards</span></li><li><span class="n">5</span> <span class="t">Principles of Security Engineering and Risk</span></li><li><span class="n">6</span> <span class="t">Identity, Access and National Digital Identity</span></li><li class="on"><span class="n">7</span> <span class="t">Cryptography and Trust Infrastructure</span><ul class="own"><li>The path of a certificate step by step, from the signed tree head in the log to the analyst’s alert</li></ul></li><li><span class="n">8</span> <span class="t">Network and Cloud Security, Residency and Sovereignty</span></li><li><span class="n">9</span> <span class="t">Application Security and Open Banking</span></li><li><span class="n">10</span> <span class="t">Data Protection and Privacy Engineering</span></li><li><span class="n">11</span> <span class="t">Security Architecture in Practice</span></li><li><span class="n">12</span> <span class="t">Zero Trust Architecture</span></li><li><span class="n">13</span> <span class="t">Post Quantum Migration</span></li><li><span class="n">14</span> <span class="t">Critical Infrastructure and Operational Technology</span></li><li><span class="n">15</span> <span class="t">Telecommunications and Digital Infrastructure</span></li><li><span class="n">16</span> <span class="t">Healthcare Security</span></li><li><span class="n">17</span> <span class="t">Financial Services Security</span></li><li><span class="n">18</span> <span class="t">Government, Smart Cities and Digital Services</span></li><li class="on"><span class="n">19</span> <span class="t">Security Operations, Threat Intelligence and Incident Response</span><ul class="own"><li>A table of the letters the eye confuses in domain names, Arabic ones included</li><li>An exercise in triage, taking alerts from new to resolved and noting why</li></ul></li><li><span class="n">20</span> <span class="t">Offensive Security and Assurance</span></li><li><span class="n">21</span> <span class="t">People, Culture and Workforce</span></li><li><span class="n">22</span> <span class="t">Emerging Technologies</span></li><li><span class="n">23</span> <span class="t">Cyber Resilience and National Strategy</span></li></ol>
-    </div>
-    </div>
-  </section>
+<body class="f-console">
+<a class="skip" href="#run">Skip past the film</a>
+<header class="bar"><div class="wrap"><a class="who" href="https://github.3li.info/">Tools by Ali AlEnezi</a><nav><a class="code" href="https://github.com/SiteQ8/Tayyar">Code</a><a href="../" lang="ar" hreflang="ar">العربية</a><a class="go" href="../../#try">Try a name</a></nav></div></header>
+<main class="wrap">
+<div class="hero"><h1>Tayyar</h1><p class="ask">It reads the public certificate logs as they are written and compares every name with your brands. When somebody registers an imitation of yours, you know about it, and why.</p>
+<figure class="film"><video src="../flow-en.mp4" poster="../flow-en.jpg" data-phone="../flow-en-phone" width="1664" height="1088" loop muted playsinline preload="metadata" aria-label="Ten seconds of Tayyar: certificates stream in, an alert appears for a name that imitates a brand, and its evidence is drawn on the name itself"></video><button type="button" hidden></button><figcaption>Tayyar running on one machine, on eight invented logs. A name that imitates Example goes by, the alert shows the evidence on the name itself, and it is acknowledged.</figcaption></figure></div>
+<section class="s" id="run"><h2>One run, from what went in to what came out</h2><p class="sub">Here Tayyar read twelve invented logs for 200 seconds. A certificate is written in two or three logs, so more than half of what it read were copies, and it dropped them. It compared the names on the certificates that were left with a watchlist of two brands, and eleven alerts came out.</p><figure class="fig run"><div class="in"><p><b>7,943</b> entries from 12 logs</p><ol dir="ltr"><li class="x2b4171"><span>Sadaf2026h2</span><span>1,059</span></li><li class="x9abd85"><span>Dana2026h2</span><span>1,057</span></li><li class="xeefcee"><span>Sanbuk2026h2</span><span>869</span></li><li class="xd4d197"><span>Marjan2026h2</span><span>868</span></li><li class="xca1769"><span>Shuwai2026h2</span><span>866</span></li><li class="xeb5c61"><span>Sadaf2027h1</span><span>617</span></li><li class="x9d48fc"><span>Sanbuk2027h1</span><span>616</span></li><li class="x5cedd3"><span>Dana2027h1</span><span>437</span></li><li class="x16bcf3"><span>Boom2027h1</span><span>436</span></li><li class="xd0a446"><span>Marjan2027h1</span><span>373</span></li><li class="xd0a446"><span>Boom2026h2</span><span>373</span></li><li class="x46ef9c"><span>Shuwai2027h1</span><span>372</span></li></ol></div>
+<div class="sort"><div class="kept"><p><b>3,355</b> certificates, each read once</p></div><div class="copies"><p><b>4,588</b> copies, dropped</p></div></div>
+<div class="names"><p><b>4,201</b> names on those certificates, compared with the watchlist</p></div><div class="out"><p><b>11</b> alerts, each with a score out of 100</p><ol><li><span><bdi class="nm" dir="ltr"><i class="b">example-com</i>-<i class="l">login</i>.test</bdi></span><b class="high">100</b></li><li><span><bdi class="nm" dir="ltr"><i class="b">مث</i><i class="b o">أ</i><i class="b">ل</i>-<i class="l">دفع</i>.test</bdi></span><b class="high">100</b></li><li><span><bdi class="nm" dir="ltr"><i class="b o">е</i><i class="b">xample</i>-<i class="l">pay</i>.test</bdi></span><b class="high">100</b></li><li><span><bdi class="nm" dir="ltr"><i class="b">example.com</i>.<i class="l">verify</i>-<i class="l">account</i>.test</bdi></span><b class="high">100</b></li><li><span><bdi class="nm" dir="ltr"><i class="b">examp</i><i class="b o">1</i><i class="b">e</i>-<i class="l">pay</i>.test</bdi></span><b class="high">90</b></li><li><span><bdi class="nm" dir="ltr"><i class="b">exa</i><i class="b o">rn</i><i class="b">ple</i>-<i class="l">parcel</i>.test</bdi></span><b class="high">90</b></li><li><span><bdi class="nm" dir="ltr"><i class="b">examp</i><i class="b o">1</i><i class="b">e</i>-<i class="l">login</i>.test</bdi></span><b class="high">90</b></li><li><span><bdi class="nm" dir="ltr"><i class="b">exmaple</i>-<i class="l">support</i>.test</bdi></span><b class="high">85</b></li><li><span><bdi class="nm" dir="ltr"><i class="l">login</i>.<i class="b">example</i>.store.test</bdi></span><b class="high">80</b></li><li><span><bdi class="nm" dir="ltr"><i class="b">مثال</i>-<i class="l">مخالفات</i>.test</bdi></span><b class="medium">75</b></li><li><span><bdi class="nm" dir="ltr"><i class="b">example</i>-shop.test</bdi></span><b class="low">55</b></li></ol></div>
+<figcaption>The areas follow the figures. Only the line of the alerts is thicker than it should be, because at this scale it could not be seen.</figcaption></figure></section>
+<section class="s"><h2>Why <code dir="ltr">examp1e-pay.test</code> scores 90 out of 100</h2><p class="sub">Before it compares, Tayyar turns every letter and digit into the one it resembles, so it reads the name the way an eye does. Then it draws the evidence on the letters, and you can judge the name while you look at it.</p><div class="apart" dir="ltr"><p class="name"><span class="p1"><i class="b">examp</i><i class="b o">1</i><i class="b">e</i></span>-<span class="p2"><i class="l">pay</i></span>.test</p>
+<div class="w1" dir="ltr"><h3>Swapped characters</h3><p>The digit 1 for the letter l</p><b>75</b></div><div class="w2" dir="ltr"><h3>Lure word</h3><p>Common on phishing pages</p><b dir="ltr">+15</b></div><div class="sum" dir="ltr"><h3>Score</h3><p>High, as it is from 80 up</p><b dir="ltr">90</b></div></div></section>
+<section class="s more"><h2>Other imitations it catches</h2><div class="fig"><div class="scroll"><table class="tab stack"><thead><tr><th scope="col">As it was written</th><th scope="col">What is in it</th><th scope="col">Points</th><th scope="col">Score</th></tr></thead><tbody><tr><th scope="row"><bdi class="nm" dir="ltr"><i class="b o">е</i><i class="b">xample</i>.test</bdi></th><td data-h="What is in it">The first letter is Cyrillic, and no eye can tell it from an e</td><td data-h="Points"><bdi class="num" dir="ltr">85 + 5</bdi></td><td data-h="Score"><span class="high">90</span></td></tr><tr><th scope="row"><bdi class="nm" dir="ltr"><i class="b">example.com</i>.<i class="l">verify</i>-<i class="l">account</i>.test</bdi></th><td data-h="What is in it">Your real domain, written inside somebody else’s, with two words that ask the reader to confirm an account</td><td data-h="Points"><bdi class="num" dir="ltr">90 + 15</bdi></td><td data-h="Score"><span class="high">100</span></td></tr><tr><th scope="row"><bdi class="nm" dir="ltr"><i class="b">exmaple</i>-<i class="l">support</i>.test</bdi></th><td data-h="What is in it">Two letters have changed places, beside the word support</td><td data-h="Points"><bdi class="num" dir="ltr">70 + 15</bdi></td><td data-h="Score"><span class="high">85</span></td></tr><tr><th scope="row"><bdi class="nm" dir="ltr"><i class="b">مث</i><i class="b o">أ</i><i class="b">ل</i>-<i class="l">دفع</i>.test</bdi></th><td data-h="What is in it">In Arabic: a hamza on the alef, and the word for payment</td><td data-h="Points"><bdi class="num" dir="ltr">85 + 15 + 5</bdi></td><td data-h="Score"><span class="high">100</span></td></tr></tbody></table></div></div><p class="after soft">The strongest reason sets the base. A lure word adds 15 points and international letters add five. No score goes past 100. Here are <a href="../../#reasons">all ten reasons and their scores</a>.</p></section>
+<section class="s halves" id="start"><div><h2>Run it on your machine</h2><p>It needs Node 22 and nothing to install. After this command, open <code dir="ltr">127.0.0.1:4000</code> in the browser and type your first brand. The interface is in Arabic and English.</p><div class="cmd has" data-done="Copied"><pre tabindex="0">npx github:SiteQ8/Tayyar serve \
+  --data ./tayyar-data</pre><button type="button" hidden>Copy</button></div><p>Before you open it to a team, give it an access token. That and the other options are on <a href="https://github.com/SiteQ8/Tayyar#run-it">the code page</a>.</p></div><div><h2>What it does not see</h2><ul class="limits lim"><li>A domain that has been registered and has no certificate yet does not pass here.</li><li>It reads while it runs. After a stop it goes on from where it was, but it jumps to the end of a log when it has missed more than a hundred thousand entries.</li><li>It asks DNS about a name only when you tell it to, because the question can warn the owner.</li><li>An alert is an estimate from the look of a name, not proof that anyone did wrong.</li></ul></div></section>
+<section class="s"><div class="three"><div><h2>How much it reads</h2><p>In a live run on 25 September 2026 it read 49 logs and passed on about 1,200 different certificates a second, using about a quarter of one processor core. It does not trust the size of a log until it has checked the signature on it.</p></div><div><h2>After the alert</h2><p>An alert goes from new to acknowledged, then to resolved or false positive, with your note. A name you call a false positive does not come back for the same brand. New alerts can go to any web address of yours, signed if you set a secret.</p></div><div><h2>In the book</h2><p>Chapter 7 of my textbook, <a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a>, says that a bank can see a certificate for an imitation of its name within minutes. Tayyar is that watch, on your own machine.</p></div></div></section>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <div><h2>Disclaimer</h2><p>Tayyar is independent work by Ali AlEnezi that reads public logs and does not represent those who run them or issue the certificates. Its alerts are automatic estimates that accuse no one, so check a name before you act on it. The names in the pictures and examples are made up.</p></div>
-    <ul>
-      <li><a href="../../">Home</a></li>
-      <li><a href="https://github.com/SiteQ8/Tayyar">Code on GitHub</a></li>
-      <li><a href="https://github.3li.info">All the tools</a></li>
-    </ul>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap"><div><p>Tayyar is the work of <a href="https://3li.info">Ali AlEnezi</a>, a senior security architect in Kuwait.</p><p>The names and the logs on this page and in the film are invented. Tayyar comes as it is, without warranty.</p></div><ul><li><a href="https://github.com/SiteQ8/Tayyar">Code on GitHub</a></li><li><a href="https://github.3li.info/">My other tools</a></li></ul></div></footer>
 </body>
 </html>

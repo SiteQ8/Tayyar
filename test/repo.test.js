@@ -89,6 +89,7 @@ test('Arabic prose in the README ends each sentence with its only full stop', ()
   for (const line of rtl.split('\n')) {
     const t = line.trim();
     if (!/^[\u0600-\u06FF*]/.test(t)) continue; // headings, tables and code are not prose
+    if (/^\*\*\[[^\]]+\]\([^)]+\)\*\*(?: \| \[[^\]]+\]\([^)]+\))*$/.test(t)) continue; // a row of links is not a sentence
     const prose = t
       .replace(/`[^`]*`/g, 'CODE')
       .replace(/https?:\/\/[^\s)]+/g, 'URL')
